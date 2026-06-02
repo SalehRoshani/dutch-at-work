@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="theme-color" content="#534AB7"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Dutch at Work"/>
+<title>Dutch at Work</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4fb;color:#1a1a2e;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* Layout */
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(83,74,183,0.08)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #ebe9f8;background:#fff;position:sticky;top:0;z-index:10}
+.logo{font-size:16px;font-weight:600;color:#534AB7;display:flex;align-items:center;gap:8px}
+.logo-icon{font-size:22px}
+.hdr-right{display:flex;gap:8px;align-items:center}
+.scroll{flex:1;overflow-y:auto;padding:16px}
+
+/* Buttons */
+.btn{background:#fff;border:1.5px solid #d4d0f0;border-radius:10px;padding:9px 16px;font-size:14px;color:#534AB7;font-weight:500;transition:all .15s}
+.btn:active{transform:scale(0.97);background:#f0effe}
+.btn-primary{background:#534AB7;border:none;color:#fff;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:600;width:100%;transition:all .15s}
+.btn-primary:active{transform:scale(0.97);background:#3f378f}
+.btn-sm{background:#f5f4fb;border:none;border-radius:8px;padding:5px 11px;font-size:12px;color:#534AB7;font-weight:500}
+.btn-sm:active{background:#e8e6f8}
+.btn-ghost{background:none;border:none;padding:4px 8px;font-size:13px;color:#888}
+
+/* Tags */
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
+.tag-easy{background:#eaf3de;color:#3b6d11}
+.tag-medium{background:#faeeda;color:#854f0b}
+.tag-hard{background:#fcebeb;color:#a32d2d}
+.tag-deck{background:#eeedfe;color:#534AB7}
+
+/* Home */
+.home-hero{text-align:center;padding:24px 0 16px}
+.home-hero h1{font-size:24px;font-weight:700;color:#1a1a2e;margin-bottom:6px}
+.home-hero p{color:#666;font-size:14px}
+.section-label{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.8px;margin:20px 0 8px}
+.option-row{display:flex;gap:8px;flex-wrap:wrap}
+.opt-btn{flex:1;min-width:80px;text-align:center;background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:10px;padding:9px 8px;font-size:13px;color:#534AB7;font-weight:500;transition:all .15s}
+.opt-btn.active{background:#eeedfe;border-color:#534AB7;color:#3f378f}
+.opt-btn:active{transform:scale(0.97)}
+.deck-card{background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .15s}
+.deck-card.active{background:#eeedfe;border-color:#534AB7}
+.deck-card:active{transform:scale(0.98)}
+.deck-info{flex:1}
+.deck-name{font-size:14px;font-weight:600;color:#1a1a2e}
+.deck-count{font-size:12px;color:#888;margin-top:2px}
+.check{width:20px;height:20px;border-radius:50%;border:2px solid #d4d0f0;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.check.on{background:#534AB7;border-color:#534AB7;color:#fff}
+
+/* Stats bar */
+.stats-bar{display:flex;gap:8px;margin-bottom:16px}
+.stat-pill{background:#f5f4fb;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500;color:#534AB7;flex:1;text-align:center}
+
+/* Game */
+.progress-wrap{height:5px;background:#ebe9f8;border-radius:3px;margin-bottom:16px}
+.progress-fill{height:5px;border-radius:3px;background:#534AB7;transition:width .3s}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-box{background:#fff;border:1.5px solid #ebe9f8;border-radius:16px;padding:22px 18px;margin-bottom:12px;box-shadow:0 2px 12px rgba(83,74,183,0.07)}
+.card-lang{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card-phrase{font-size:19px;font-weight:600;color:#1a1a2e;line-height:1.4;border-bottom:2px dashed #c4bef0;padding-bottom:2px;cursor:pointer;display:inline}
+.card-phrase:active{color:#534AB7}
+.card-divider{border:none;border-top:1px solid #f0effe;margin:16px 0}
+.card-translation{font-size:16px;color:#444;line-height:1.5}
+.context-box{background:#f5f4fb;border-radius:10px;padding:13px 14px;margin-top:12px;font-size:13px;line-height:1.65;color:#444}
+.context-box p{margin-bottom:10px}
+.example{border-left:3px solid #c4bef0;padding-left:10px;color:#555;font-style:italic;margin-bottom:6px;font-size:13px}
+.ctx-btn{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;font-weight:500;background:#eeedfe;border:none;border-radius:8px;padding:6px 11px;color:#534AB7;cursor:pointer}
+.ctx-btn:active{background:#dddaf8}
+
+/* Feedback */
+.feedback-correct{background:#eaf3de;border-radius:10px;padding:11px 14px;color:#3b6d11;font-size:14px;margin-top:10px;font-weight:500}
+.feedback-wrong{background:#fcebeb;border-radius:10px;padding:11px 14px;color:#a32d2d;font-size:14px;margin-top:10px;font-weight:500}
+
+/* Fill in */
+.fill-input{width:100%;font-size:15px;padding:12px 14px;border-radius:10px;border:1.5px solid #d4d0f0;background:#fff;color:#1a1a2e;outline:none;transition:border .15s}
+.fill-input:focus{border-color:#534AB7}
+.fill-input.correct{border-color:#639922;background:#f6fbee}
+.fill-input.wrong{border-color:#e24b4a;background:#fef5f5}
+
+/* MC */
+.mc-opt{background:#fff;border:1.5px solid #d4d0f0;border-radius:10px;padding:13px 15px;font-size:14px;color:#1a1a2e;text-align:left;width:100%;margin-bottom:8px;transition:all .15s}
+.mc-opt:active:not(:disabled){transform:scale(0.98);background:#f0effe}
+.mc-opt.correct{background:#eaf3de;border-color:#639922;color:#3b6d11;font-weight:600}
+.mc-opt.wrong-sel{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+
+/* Flashcard actions */
+.fc-actions{display:flex;gap:10px;margin-top:12px}
+.btn-learning{flex:1;background:#fff;border:1.5px solid #f09595;color:#a32d2d;border-radius:10px;padding:11px;font-size:14px;font-weight:500}
+.btn-known{flex:1;background:#fff;border:1.5px solid #97c459;color:#3b6d11;border-radius:10px;padding:11px;font-size:14px;font-weight:500}
+.btn-learning:active{background:#fef5f5}
+.btn-known:active{background:#f6fbee}
+
+/* Streak */
+.streak{background:#faeeda;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600;color:#854f0b}
+
+/* Summary */
+.summary{text-align:center;padding:32px 16px}
+.summary-emoji{font-size:56px;margin-bottom:12px}
+.summary h2{font-size:22px;font-weight:700;margin-bottom:8px}
+.summary p{color:#666;font-size:15px;margin-bottom:24px}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.summary-stat{background:#f5f4fb;border-radius:12px;padding:14px 8px}
+.summary-stat .n{font-size:26px;font-weight:700;color:#534AB7}
+.summary-stat .l{font-size:11px;color:#888;margin-top:2px}
+.summary-btns{display:flex;gap:10px}
+
+/* Install banner */
+.install-banner{background:#eeedfe;border-radius:12px;padding:13px 15px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.install-banner p{font-size:13px;color:#3f378f;line-height:1.5;flex:1}
+.install-banner strong{display:block;font-size:14px;margin-bottom:2px}
+.install-close{background:none;border:none;font-size:18px;color:#888;padding:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+const DECKS = {
+  meeting: { name: "Meeting phrases", emoji: "🗣️", color: "#534AB7" },
+  office: { name: "Daily office chat", emoji: "☕", color: "#0F6E56" },
+  idioms: { name: "Idioms & expressions", emoji: "💬", color: "#854F0B" },
+  email: { name: "Email & written", emoji: "✉️", color: "#993556" }
+};
+
+const CARDS = [
+// ── MEETING PHRASES ─────────────────────────────────────────────────────────
+{id:1,deck:"meeting",dutch:"Kunnen we dit agendapunt parkeren?",english:"Can we park/table this agenda item?",difficulty:"medium",
+context:"Used when a topic is taking too long or needs more preparation. A polite way to pause discussion without dismissing it. Very common in Dutch gemeente meetings.",
+examples:["'Ik stel voor dat we dit agendapunt parkeren en er volgende week op terugkomen.'","'Kunnen we dit even parkeren? We hebben hier meer informatie voor nodig.'"]},
+{id:2,deck:"meeting",dutch:"Ik pak dit op",english:"I'll take care of this / I'll pick this up",difficulty:"easy",
+context:"Signals personal ownership of a follow-up action. Very common closing phrase after a meeting discussion.",
+examples:["'Ik pak dit op en stuur jullie volgende week een update.'","'Wie pakt dit op? — Ik doe het wel.'"]},
+{id:3,deck:"meeting",dutch:"Dat nemen we mee",english:"We'll keep that in mind / We'll take that along",difficulty:"easy",
+context:"Acknowledges someone's point without committing to immediate action. Used to move the meeting forward while showing the input was heard.",
+examples:["'Dat nemen we mee in de volgende versie van het plan.'","'Goed punt — dat nemen we mee naar het overleg met de wethouder.'"]},
+{id:4,deck:"meeting",dutch:"Wie trekt dit?",english:"Who is taking the lead on this?",difficulty:"medium",
+context:"Assigns ownership at the end of a discussion. In Dutch municipality culture, identifying the 'trekker' (lead person) is key for accountability.",
+examples:["'Wie trekt dit traject? We hebben een duidelijk aanspreekpunt nodig.'","'Kun jij dit trekken, of heeft iemand anders meer capaciteit?'"]},
+{id:5,deck:"meeting",dutch:"Ter kennisgeving",english:"For information only (FYI)",difficulty:"hard",
+context:"Abbreviated as 'TK' on gemeente agendas. Means no action or decision is needed — the item is purely informational.",
+examples:["'Dit stuk is ter kennisgeving aangeboden aan de raad.'","'Agendapunt 4: stand van zaken digitalisering — ter kennisgeving.'"]},
+{id:6,deck:"meeting",dutch:"We zitten niet op één lijn",english:"We're not on the same page",difficulty:"medium",
+context:"A diplomatic way to acknowledge disagreement. Opens the door to further discussion without assigning blame.",
+examples:["'Ik merk dat we niet op één lijn zitten over de aanpak.'","'Het lijkt erop dat we niet op één lijn zitten — laten we de verwachtingen verduidelijken.'"]},
+{id:7,deck:"meeting",dutch:"Dat staat op de actielijst",english:"That's on the action list",difficulty:"easy",
+context:"Dutch meetings almost always end with a formal actielijst — actions, owners, and deadlines. Confirms the task is officially captured.",
+examples:["'Goed, dat staat op de actielijst bij jou.'","'Ik heb het toegevoegd aan de actielijst: klaar voor donderdag.'"]},
+{id:8,deck:"meeting",dutch:"Heeft iemand hier nog iets over te zeggen?",english:"Does anyone have anything to add?",difficulty:"medium",
+context:"Used by meeting chairs before closing a discussion point. Gives everyone a final chance to contribute — considered good etiquette in Dutch meetings.",
+examples:["'Voordat we verder gaan: heeft iemand hier nog iets over te zeggen?'","'Oké, ik denk dat we dit punt kunnen afsluiten — heeft iemand hier nog iets over te zeggen?'"]},
+{id:9,deck:"meeting",dutch:"Ik sluit me daarbij aan",english:"I agree / I second that",difficulty:"medium",
+context:"A polite, formal way to express agreement. More formal than simply 'eens' or 'ja'. Common in professional settings.",
+examples:["'Ik sluit me aan bij wat Marieke zei — de planning is te krap.'","'Ik sluit me daarbij aan. We moeten dit opnieuw bekijken.'"]},
+{id:10,deck:"meeting",dutch:"Wat is de stand van zaken?",english:"What is the current status?",difficulty:"easy",
+context:"One of the most common opening questions in Dutch project meetings. Literally 'what is the state of things?' — used to get a quick update.",
+examples:["'Laten we beginnen: wat is de stand van zaken bij het Wmo-project?'","'Kun je me even bijpraten? Wat is de stand van zaken?'"]},
+{id:11,deck:"meeting",dutch:"Dat is een aandachtspunt",english:"That is a point of concern / something to watch",difficulty:"hard",
+context:"Stronger than 'opmerking' (remark) but less alarming than 'probleem' (problem). Flags a risk that needs monitoring without creating panic.",
+examples:["'De bezetting in het team is een aandachtspunt voor het komende kwartaal.'","'De implementatiedatum is krap — dat is een aandachtspunt.'"]},
+{id:12,deck:"meeting",dutch:"Er is draagvlak voor dit voorstel",english:"There is support / buy-in for this proposal",difficulty:"hard",
+context:"'Draagvlak' is a cornerstone of Dutch decision-making culture. Building broad support before a formal decision is culturally expected, especially in municipalities.",
+examples:["'We hebben draagvlak nodig bij de afdelingen voordat we dit voorleggen aan het college.'","'Er is voldoende draagvlak — we kunnen het besluit nu formaliseren.'"]},
+{id:13,deck:"meeting",dutch:"Kunnen we even afstemmen?",english:"Can we sync / align briefly?",difficulty:"easy",
+context:"Used to request a short informal conversation — could be a 5-minute desk chat or quick call. Not necessarily a formal meeting.",
+examples:["'Hé, kunnen we even afstemmen over de opzet van het rapport?'","'Voordat de vergadering begint, kunnen we even afstemmen?'"]},
+{id:14,deck:"meeting",dutch:"Ik kom hier later op terug",english:"I'll come back to this later",difficulty:"easy",
+context:"Buys time without dismissing a topic. Signals the point is valid and deserves proper attention — just not right now.",
+examples:["'Goede vraag — ik kom hier later op terug als ik de cijfers heb gecheckt.'","'Ik kom hier in de volgende vergadering op terug.'"]},
+{id:15,deck:"meeting",dutch:"We gaan dit verder uitwerken",english:"We'll develop / flesh this out further",difficulty:"medium",
+context:"Closes a meeting item while keeping momentum. The topic is agreed in principle but details still need work.",
+examples:["'De richting is duidelijk — we gaan dit verder uitwerken.'","'We gaan dit verder uitwerken in een werkgroep.'"]},
+{id:16,deck:"meeting",dutch:"Dat is buiten scope",english:"That is out of scope",difficulty:"easy",
+context:"Keeps meetings and projects focused. In Dutch public sector work, scope management is taken seriously.",
+examples:["'Dat is een interessant punt, maar het valt buiten de scope van dit project.'","'Buiten scope voor nu — misschien iets voor een volgend traject.'"]},
+{id:17,deck:"meeting",dutch:"We nemen een besluit",english:"We are making a decision",difficulty:"easy",
+context:"Signals a formal decision moment — shifting from discussion to conclusion. Important in gemeente culture where decisions need to be documented and traceable.",
+examples:["'We hebben voldoende gediscussieerd — we nemen nu een besluit.'","'Welk besluit nemen we hier vandaag?'"]},
+{id:18,deck:"meeting",dutch:"Dat bespreken we in de wandelgangen",english:"We'll discuss that informally / off the record",difficulty:"hard",
+context:"Literally 'in the corridors'. A Dutch idiom for informal conversations outside official meetings. Much real decision-making is prepared 'in de wandelgangen' before the formal meeting.",
+examples:["'Dat is een gevoelig onderwerp — ik stel voor dat we dat in de wandelgangen bespreken.'","'De echte discussie vond plaats in de wandelgangen.'"]},
+{id:19,deck:"meeting",dutch:"Mee eens, maar...",english:"Agreed, but...",difficulty:"easy",
+context:"Classic opener for nuanced disagreement. In Dutch work culture, direct feedback is valued. This lets you agree in principle while introducing a concern — without sounding confrontational.",
+examples:["'Mee eens, maar ik denk dat de deadline niet realistisch is.'","'Mee eens dat we moeten veranderen, maar de vraag is hoe snel.'"]},
+{id:20,deck:"meeting",dutch:"Heeft iedereen het stuk gelezen?",english:"Has everyone read the document?",difficulty:"easy",
+context:"Dutch meetings often have pre-reading materials ('stukken'). Not reading is quietly frowned upon. This question sets expectations upfront.",
+examples:["'Heeft iedereen het stuk gelezen? Dan kunnen we meteen inhoudelijk beginnen.'","'Ik ga er even vanuit dat het stuk gelezen is — dan sla ik de samenvatting over.'"]},
+{id:21,deck:"meeting",dutch:"Ik wil hier even bij stilstaan",english:"I want to pause on this for a moment",difficulty:"medium",
+context:"Used to slow down a meeting and draw attention to something important that might otherwise be glossed over. Shows considered, thoughtful participation.",
+examples:["'Ik wil hier even bij stilstaan — dit raakt aan een fundamentele keuze.'","'Voordat we verder gaan, wil ik even bij dit punt stilstaan.'"]},
+{id:22,deck:"meeting",dutch:"Kunnen we de rollen verdelen?",english:"Can we divide the roles?",difficulty:"medium",
+context:"Used to assign responsibilities for a project or meeting. Direct and practical — gets to clarity quickly.",
+examples:["'Kunnen we de rollen verdelen? Wie doet de communicatie en wie de uitvoering?'","'Laten we de rollen verdelen zodat iedereen weet wat er van hem of haar verwacht wordt.'"]},
+{id:23,deck:"meeting",dutch:"Laten we het concreet maken",english:"Let's make it concrete",difficulty:"easy",
+context:"Pushes a discussion from abstract to actionable. Common when meetings get stuck in theory or vague plans.",
+examples:["'Mooi idee — laten we het concreet maken. Wat is de eerste stap?'","'Laten we het concreet maken: wie doet wat, en wanneer?'"]},
+{id:24,deck:"meeting",dutch:"Dat vereist nadere afstemming",english:"That requires further alignment",difficulty:"hard",
+context:"A formal phrase indicating that more coordination is needed before a decision can be made. Common in multi-department gemeente processes.",
+examples:["'Dit vereist nadere afstemming met de afdeling Financiën.'","'Voordat we hier een besluit over nemen, vereist dit nadere afstemming.'"]},
+{id:25,deck:"meeting",dutch:"Ik zie dit anders",english:"I see this differently",difficulty:"medium",
+context:"A direct but respectful way to disagree. Dutch work culture values directness, and this phrase is considered professional rather than confrontational.",
+examples:["'Ik zie dit anders — ik denk dat de risico's groter zijn dan we nu inschatten.'","'Eerlijk gezegd zie ik dit anders. Mogen we dat bespreken?'"]},
+
+// ── DAILY OFFICE CHAT ────────────────────────────────────────────────────────
+{id:26,deck:"office",dutch:"Hoe is het ermee?",english:"How are things? / How's it going?",difficulty:"easy",
+context:"The standard informal greeting between colleagues. More casual than 'hoe gaat het met u?' — the '-mee' ending makes it very colloquial and warm.",
+examples:["'Hé Saleh, hoe is het ermee?'","'Hoe is het ermee? Al wat bijgekomen van die drukke week?'"]},
+{id:27,deck:"office",dutch:"Drukke dag gehad?",english:"Busy day?",difficulty:"easy",
+context:"A classic Dutch office small talk opener — acknowledges the workload without prying. Often used at the coffee machine or end of day.",
+examples:["'Drukke dag gehad? Ik zag dat je agenda helemaal vol stond.'","'Pfff, drukke dag gehad — ben blij dat het bijna weekend is.'"]},
+{id:28,deck:"office",dutch:"Ik ben zo terug",english:"I'll be right back",difficulty:"easy",
+context:"Used when briefly stepping away from your desk or a conversation. Very common and natural in any office setting.",
+examples:["'Ik ben zo terug — even koffie halen.'","'Wacht even, ik ben zo terug.'"]},
+{id:29,deck:"office",dutch:"Even tussendoor",english:"Just briefly / Just quickly (interrupting)",difficulty:"medium",
+context:"Used to politely interrupt or add a quick side comment. Signals the interruption will be brief. Very Dutch — they appreciate efficiency.",
+examples:["'Even tussendoor: hebben we al een bevestiging van die afspraak?'","'Even tussendoor — kan ik je iets vragen?'"]},
+{id:30,deck:"office",dutch:"Kun je me even helpen?",english:"Can you help me for a moment?",difficulty:"easy",
+context:"A natural, collegial request for quick help. The 'even' (just/briefly) makes it less demanding and is key to the Dutch politeness register.",
+examples:["'Kun je me even helpen met deze Excel?'","'Hé, kun je me even helpen? Ik begrijp dit formulier niet helemaal.'"]},
+{id:31,deck:"office",dutch:"Ik zit er even niet in",english:"I'm not really into it right now / I can't focus",difficulty:"medium",
+context:"An honest expression about temporary low energy or focus. Dutch colleagues appreciate this kind of directness rather than pretending everything is fine.",
+examples:["'Ik zit er vandaag even niet in — te weinig geslapen.'","'Na die vergadering zit ik er even niet in. Ik ga even een frisse neus halen.'"]},
+{id:32,deck:"office",dutch:"Doe maar rustig aan",english:"Take it easy / No need to rush",difficulty:"easy",
+context:"A warm, relaxed expression encouraging someone not to stress. Very Dutch — directness combined with care for colleagues.",
+examples:["'Je hoeft niet zo te haasten — doe maar rustig aan.'","'Doe maar rustig aan met die presentatie, we hebben genoeg tijd.'"]},
+{id:33,deck:"office",dutch:"Heb je even?",english:"Have you got a moment?",difficulty:"easy",
+context:"The go-to phrase for checking if a colleague is available for a quick word. More polite than just starting to talk at someone.",
+examples:["'Heb je even? Ik wil je iets vragen over het project.'","'Heb je even voor een korte vraag?'"]},
+{id:34,deck:"office",dutch:"Zit je vast?",english:"Are you stuck? / Are you blocked?",difficulty:"medium",
+context:"Asks whether a colleague is stuck on something and might need help. Shows collegial support and is common in collaborative team environments.",
+examples:["'Zit je vast? Ik zie al een tijdje dat je naar hetzelfde scherm staart.'","'Zit je vast met die rapportage? Ik kan even meekijken.'"]},
+{id:35,deck:"office",dutch:"Het is wat het is",english:"It is what it is",difficulty:"easy",
+context:"A pragmatic Dutch expression of acceptance. Used when a situation is less than ideal but not worth dwelling on. Very common in stressful work periods.",
+examples:["'De deadline is morgen — het is wat het is, we gaan ervoor.'","'Niet ideaal, maar het is wat het is.'"]},
+{id:36,deck:"office",dutch:"Dat komt wel goed",english:"It'll work out / It'll be fine",difficulty:"easy",
+context:"A reassuring phrase, often used to calm a worried colleague. The Dutch use this a lot — it reflects a pragmatic, forward-looking attitude.",
+examples:["'Maak je geen zorgen — dat komt wel goed.'","'Die presentatie was niet perfect, maar dat komt wel goed.'"]},
+{id:37,deck:"office",dutch:"Ik houd je op de hoogte",english:"I'll keep you posted / I'll keep you in the loop",difficulty:"easy",
+context:"Signals that you'll proactively update a colleague. Shows reliability and is a common closing remark in Dutch office communication.",
+examples:["'Ik houd je op de hoogte zodra ik meer weet.'","'We wachten nog op een reactie — ik houd je op de hoogte.'"]},
+{id:38,deck:"office",dutch:"Dat valt wel mee",english:"It's not that bad / It's manageable",difficulty:"medium",
+context:"Downplays a concern or challenge. Dutch people tend to be understated — 'dat valt wel mee' signals something is less serious than feared.",
+examples:["'Die klus is minder tijdrovend dan ik dacht — dat valt wel mee.'","'Dat rapport schrijven valt wel mee als je een goede structuur hebt.'"]},
+{id:39,deck:"office",dutch:"Zullen we even sparren?",english:"Shall we brainstorm / bounce ideas?",difficulty:"medium",
+context:"Asks for an informal, unstructured exchange of ideas. 'Sparren' (sparring) implies a relaxed, back-and-forth creative conversation rather than a formal meeting.",
+examples:["'Ik heb een idee voor dat project — zullen we even sparren?'","'Zullen we even sparren over hoe we dit aanpakken?'"]},
+{id:40,deck:"office",dutch:"Ik ben bereikbaar op...",english:"I can be reached at... / I'm available at...",difficulty:"easy",
+context:"Standard phrase for sharing availability or contact details, especially in emails or before going away from the office.",
+examples:["'Ik ben bereikbaar op mijn mobiel als er iets urgents is.'","'Deze week ben ik bereikbaar op dinsdag en donderdag.'"]},
+{id:41,deck:"office",dutch:"Even los van het werk...",english:"Setting work aside for a moment...",difficulty:"medium",
+context:"A natural way to shift a conversation from professional to personal — asking about the weekend, family, hobbies. Important for Dutch workplace warmth.",
+examples:["'Even los van het werk — heb je een leuk weekend gehad?'","'Even los van het werk: hoe is het met je thuis?'"]},
+{id:42,deck:"office",dutch:"Ik snap het niet helemaal",english:"I don't quite understand it",difficulty:"easy",
+context:"An honest admission of confusion. In Dutch workplace culture, saying you don't understand is normal and respected — better than pretending you do.",
+examples:["'Ik snap het niet helemaal — kun je het nog een keer uitleggen?'","'Eerlijk gezegd snap ik het niet helemaal. Wat bedoel je precies?'"]},
+{id:43,deck:"office",dutch:"Dat werkt voor mij",english:"That works for me",difficulty:"easy",
+context:"Simple confirmation that a proposed plan, time, or approach is acceptable. Very common in scheduling and informal agreements.",
+examples:["'Dinsdag om 10 uur? Dat werkt voor mij.'","'Als we het zo aanpakken, werkt dat voor mij.'"]},
+{id:44,deck:"office",dutch:"Tot zo / Tot straks",english:"See you in a bit / See you later",difficulty:"easy",
+context:"'Tot zo' is used when you'll see someone very soon (within the hour). 'Tot straks' is for later the same day. A warm and common office farewell.",
+examples:["'Ik ga even lunchen — tot zo!'","'Succes met de vergadering — tot straks.'"]},
+{id:45,deck:"office",dutch:"Zal ik een kop koffie voor je meenemen?",english:"Shall I bring you a cup of coffee?",difficulty:"easy",
+context:"The quintessential Dutch office gesture of collegiality. Coffee culture is central to Dutch workplaces — offering to bring someone a coffee is a small but meaningful act.",
+examples:["'Ik ga koffie halen — zal ik een kop voor je meenemen?'","'Zwart, toch? Zal ik er eentje voor je meenemen?'"]},
+
+// ── IDIOMS & EXPRESSIONS ─────────────────────────────────────────────────────
+{id:46,deck:"idioms",dutch:"Nu komt de aap uit de mouw",english:"Now the true intention is revealed",difficulty:"hard",
+context:"Literally 'now the monkey comes out of the sleeve'. Used when someone's real motive or hidden agenda finally becomes clear. Can be used with mild cynicism in meetings.",
+examples:["'Nu komt de aap uit de mouw — ze wilden het budget al die tijd korten.'","'Interessant — nu komt de aap uit de mouw.'"]},
+{id:47,deck:"idioms",dutch:"Dat is appels met peren vergelijken",english:"That's comparing apples and oranges",difficulty:"medium",
+context:"Used when two things being compared are fundamentally different and therefore the comparison is unfair or misleading.",
+examples:["'Gemeente A en gemeente B vergelijken is appels met peren vergelijken — ze zijn totaal anders van omvang.'","'Dat is appels met peren vergelijken, want de context is heel anders.'"]},
+{id:48,deck:"idioms",dutch:"We lopen niet weg van het probleem",english:"We're not running away from the problem",difficulty:"medium",
+context:"Signals a commitment to tackling a difficult issue head-on. Used in meetings to reassure colleagues or stakeholders that challenges will be faced directly.",
+examples:["'We lopen niet weg van het probleem — we gaan dit aanpakken.'","'Het is een lastige kwestie, maar we lopen er niet voor weg.'"]},
+{id:49,deck:"idioms",dutch:"Dat is niet mijn afdeling",english:"That's not my department / That's not my responsibility",difficulty:"easy",
+context:"Used to indicate something falls outside your area of responsibility. Can sound dismissive if overused — Dutch culture values taking initiative beyond your formal role.",
+examples:["'Voor juridische vragen moet je bij team X zijn — dat is niet mijn afdeling.'","'Dat is niet mijn afdeling, maar ik kan je doorverwijzen.'"]},
+{id:50,deck:"idioms",dutch:"Het schip ingaan",english:"To get into trouble / To fail",difficulty:"hard",
+context:"Literally 'to go into the ship'. An old Dutch idiom meaning to end up in a bad situation or to fail. Used informally to warn about risk.",
+examples:["'Als we dit niet goed voorbereiden, gaan we het schip in.'","'Die aanpak gaat het schip in — we moeten het anders doen.'"]},
+{id:51,deck:"idioms",dutch:"Iets op de lange baan schuiven",english:"To kick something down the road / To postpone indefinitely",difficulty:"hard",
+context:"Used when a decision or task keeps being postponed without a clear new deadline. Has a slightly critical tone — implies it shouldn't be delayed.",
+examples:["'We kunnen dit niet blijven op de lange baan schuiven.'","'Dit probleem is al te lang op de lange baan geschoven.'"]},
+{id:52,deck:"idioms",dutch:"Dat is een heikel punt",english:"That is a sensitive / thorny issue",difficulty:"hard",
+context:"Flags a topic that is politically sensitive or emotionally charged. Used to alert colleagues to tread carefully or that disagreement is likely.",
+examples:["'De bezuinigingen zijn een heikel punt in de gemeenteraad.'","'Dat is een heikel punt — laten we er zorgvuldig mee omgaan.'"]},
+{id:53,deck:"idioms",dutch:"Iets in de kiem smoren",english:"To nip something in the bud",difficulty:"hard",
+context:"Used when you want to prevent a small problem from growing into a large one. Proactive and decisive in tone.",
+examples:["'We moeten dit conflict in de kiem smoren voordat het escaleert.'","'Door vroeg in te grijpen, smoren we het probleem in de kiem.'"]},
+{id:54,deck:"idioms",dutch:"Met de hakken over de sloot",english:"Just barely making it / By the skin of your teeth",difficulty:"hard",
+context:"Literally 'with the heels over the ditch'. Used when something was completed just in time or achieved with very little margin.",
+examples:["'We haalden de deadline met de hakken over de sloot.'","'Het is gelukt, maar wel met de hakken over de sloot.'"]},
+{id:55,deck:"idioms",dutch:"Dat spreekt voor zich",english:"That goes without saying / That's obvious",difficulty:"medium",
+context:"Used to emphasise that something is so logical or clear it doesn't need explanation. Can be used to reinforce a point or politely suggest something should have been known.",
+examples:["'Dat spreekt voor zich dat we dit vertrouwelijk behandelen.'","'Kwaliteit staat voorop — dat spreekt voor zich.'"]},
+{id:56,deck:"idioms",dutch:"De knoop doorhakken",english:"To make a decision / To cut the knot",difficulty:"medium",
+context:"Used when a decision has been delayed and someone needs to take decisive action. Implies the deliberation phase is over.",
+examples:["'We hebben lang genoeg gediscussieerd — het is tijd om de knoop door te hakken.'","'Wie gaat de knoop doorhakken hier?'"]},
+{id:57,deck:"idioms",dutch:"Iets onder de loep nemen",english:"To scrutinise / To examine closely",difficulty:"medium",
+context:"Literally 'to take something under the magnifying glass'. Used when something needs careful analysis or review.",
+examples:["'We moeten dit voorstel nog eens goed onder de loep nemen.'","'De financiële risico's worden nader onder de loep genomen.'"]},
+{id:58,deck:"idioms",dutch:"Dat ligt gevoelig",english:"That's a sensitive matter",difficulty:"medium",
+context:"Warns that a topic is politically or interpersonally delicate. Similar to 'heikel punt' but more commonly used in everyday speech.",
+examples:["'De herverdeling van taken ligt gevoelig bij een aantal collega's.'","'Pas op — dat onderwerp ligt gevoelig in dit team.'"]},
+{id:59,deck:"idioms",dutch:"Op de hoogte zijn",english:"To be informed / To be up to date",difficulty:"easy",
+context:"A very common expression meaning to be aware of or informed about a situation. Essential phrase for professional communication.",
+examples:["'Is iedereen op de hoogte van de nieuwe procedure?'","'Ik wil op de hoogte blijven van de ontwikkelingen.'"]},
+{id:60,deck:"idioms",dutch:"Over één kam scheren",english:"To paint everyone with the same brush",difficulty:"hard",
+context:"Used to criticise a generalisation. Suggests that individual differences are being unfairly ignored.",
+examples:["'Je kunt gemeenten niet allemaal over één kam scheren — de context verschilt sterk.'","'We moeten oppassen dat we mensen niet over één kam scheren.'"]},
+{id:61,deck:"idioms",dutch:"De bal ligt bij jou",english:"The ball is in your court",difficulty:"medium",
+context:"Signals that the responsibility for the next step lies with the other person. Direct and clear — used to establish accountability.",
+examples:["'We hebben ons deel gedaan — nu ligt de bal bij jullie.'","'De bal ligt bij jou: wanneer lever je het concept aan?'"]},
+{id:62,deck:"idioms",dutch:"Laat ik het zo zeggen",english:"Let me put it this way",difficulty:"medium",
+context:"Used to introduce a rephrasing or a more direct/honest version of what you want to say. Often signals a frank or surprising statement is coming.",
+examples:["'Laat ik het zo zeggen: de timing had beter gekund.'","'Laat ik het zo zeggen — ik ben niet helemaal gerust op dit plan.'"]},
+{id:63,deck:"idioms",dutch:"Dat hangt er maar van af",english:"That depends / It all depends",difficulty:"easy",
+context:"A common pragmatic response when the answer is conditional. Very Dutch — they like to consider context before committing to a position.",
+examples:["'Kun je het voor vrijdag afhebben? — Dat hangt er maar van af.'","'Of het werkt, dat hangt er maar van af hoe we het aanpakken.'"]},
+{id:64,deck:"idioms",dutch:"Een stap in de goede richting",english:"A step in the right direction",difficulty:"easy",
+context:"Used to acknowledge progress or a positive development, even if the end goal has not yet been reached. Constructive and encouraging.",
+examples:["'De nieuwe aanpak is een stap in de goede richting.'","'Het is nog niet perfect, maar het is zeker een stap in de goede richting.'"]},
+{id:65,deck:"idioms",dutch:"Dat vraagt om maatwerk",english:"That requires a tailored approach / That needs customisation",difficulty:"hard",
+context:"Very common in Dutch public sector language. Signals that a standard solution won't work and the situation needs to be treated individually.",
+examples:["'Elke cliënt is anders — dat vraagt om maatwerk.'","'Dit is geen standaard geval. Dat vraagt om maatwerk.'"]},
+
+// ── EMAIL & WRITTEN COMMUNICATION ───────────────────────────────────────────
+{id:66,deck:"email",dutch:"Hierbij stuur ik je...",english:"Hereby I send you... / Please find attached...",difficulty:"easy",
+context:"The standard Dutch email opener when attaching or referring to a document. Formal but not stiff — universally used in professional emails.",
+examples:["'Hierbij stuur ik je het concept-rapport ter beoordeling.'","'Hierbij stuur ik je de agenda voor de vergadering van donderdag.'"]},
+{id:67,deck:"email",dutch:"Naar aanleiding van ons gesprek...",english:"Following our conversation...",difficulty:"medium",
+context:"Standard phrase for referencing a previous meeting or call. Sets context and links the email back to a shared moment.",
+examples:["'Naar aanleiding van ons gesprek van maandag stuur ik je de uitgewerkte notitie.'","'Naar aanleiding van ons overleg hierbij de actiepunten.'"]},
+{id:68,deck:"email",dutch:"Ik verneem graag van je",english:"I look forward to hearing from you",difficulty:"medium",
+context:"A polite but clear request for a response. Slightly more formal than 'laat het me weten' — common in professional emails.",
+examples:["'Ik verneem graag van je voor vrijdag.'","'Mochten er vragen zijn, dan verneem ik graag van je.'"]},
+{id:69,deck:"email",dutch:"Zou je hier naar kunnen kijken?",english:"Could you take a look at this?",difficulty:"easy",
+context:"A polite request to review something. The 'zou' (conditional) softens the request and is considered more polite than 'kijk hier naar'.",
+examples:["'Zou je hier naar kunnen kijken en me je feedback geven?'","'Zou je hier naar kunnen kijken voor het einde van de week?'"]},
+{id:70,deck:"email",dutch:"Met vriendelijke groet",english:"Kind regards / With friendly greetings",difficulty:"easy",
+context:"The standard professional email sign-off in Dutch. Often abbreviated as 'mvg'. Used in almost all formal and semi-formal emails.",
+examples:["'Met vriendelijke groet, Saleh'","'Als je vragen hebt, hoor ik het graag. Met vriendelijke groet,'"]},
+{id:71,deck:"email",dutch:"In het kader van",english:"In the context of / In connection with",difficulty:"hard",
+context:"Used to introduce the broader context or framework for a request or statement. Very common in formal gemeente and policy emails.",
+examples:["'In het kader van de digitale transformatie willen we jullie uitnodigen voor een sessie.'","'In het kader van de Wmo-evaluatie sturen we bijgaand het overzicht.'"]},
+{id:72,deck:"email",dutch:"Zoals besproken",english:"As discussed / As agreed",difficulty:"easy",
+context:"Links an email to a previous conversation or meeting. Confirms alignment and provides a written record of what was agreed verbally.",
+examples:["'Zoals besproken stuur ik je hierbij het concept.'","'Zoals besproken in de vergadering van dinsdag, de volgende stappen zijn...'"]},
+{id:73,deck:"email",dutch:"Ter informatie",english:"For your information / FYI",difficulty:"easy",
+context:"Used to share information without requiring action. Shorter and more casual than 'ter kennisgeving' — common in internal emails.",
+examples:["'Ter informatie: de vergadering is verzet naar donderdag.'","'Hierbij ter informatie de notulen van ons laatste overleg.'"]},
+{id:74,deck:"email",dutch:"Graag ontvang ik je reactie voor...",english:"I would appreciate your response by...",difficulty:"medium",
+context:"Sets a deadline for a reply in a polite but clear way. The 'graag' (gladly/please) softens the request without making it ambiguous.",
+examples:["'Graag ontvang ik je reactie voor vrijdag 17 uur.'","'Graag ontvang ik je feedback voor het einde van de week.'"]},
+{id:75,deck:"email",dutch:"Bijgaand tref je aan...",english:"Enclosed / Attached you will find...",difficulty:"hard",
+context:"A formal written phrase used in official correspondence. More formal than 'hierbij stuur ik je' — typical in official gemeente letters.",
+examples:["'Bijgaand tref je aan het besluit van het college van B&W.'","'Bijgaand tref je aan de rapportage over het eerste kwartaal.'"]},
+{id:76,deck:"email",dutch:"Ik wil je erop wijzen dat...",english:"I want to draw your attention to the fact that...",difficulty:"hard",
+context:"A formal phrase used to flag something important, often a deadline, a risk, or a change. Signals that the reader should pay special attention.",
+examples:["'Ik wil je erop wijzen dat de deadline volgende week is.'","'Ik wil je erop wijzen dat dit besluit gevolgen heeft voor de begroting.'"]},
+{id:77,deck:"email",dutch:"Mocht je vragen hebben, dan hoor ik het graag",english:"If you have any questions, please let me know",difficulty:"easy",
+context:"The standard closing phrase for Dutch professional emails. Warm but professional. Often combined with 'met vriendelijke groet'.",
+examples:["'Mocht je vragen hebben, dan hoor ik het graag. Met vriendelijke groet,'","'Mocht er iets onduidelijk zijn, dan hoor ik het graag.'"]},
+{id:78,deck:"email",dutch:"Ik stuur je zo snel mogelijk een reactie",english:"I'll get back to you as soon as possible",difficulty:"easy",
+context:"Used to acknowledge an email when you can't reply fully yet. Manages expectations and shows responsiveness.",
+examples:["'Bedankt voor je bericht. Ik stuur je zo snel mogelijk een reactie.'","'Ik heb je e-mail ontvangen en stuur je zo snel mogelijk een reactie.'"]},
+{id:79,deck:"email",dutch:"Naar mijn weten",english:"To my knowledge / As far as I know",difficulty:"medium",
+context:"Adds epistemic caution — signals the information you're sharing is based on your current understanding but may be incomplete. Important for accuracy in official communication.",
+examples:["'Naar mijn weten is de nieuwe regeling per januari van kracht.'","'Naar mijn weten is hier geen budget voor vrijgemaakt.'"]},
+{id:80,deck:"email",dutch:"Bij voorbaat dank",english:"Thank you in advance",difficulty:"medium",
+context:"Used at the end of a request email to express gratitude ahead of time. Very common in Dutch professional emails. More formal than 'alvast bedankt'.",
+examples:["'Zou je de bijlage willen controleren? Bij voorbaat dank.'","'Ik hoor graag voor donderdag van je. Bij voorbaat dank.'"]},
+{id:81,deck:"email",dutch:"Ter verduidelijking",english:"By way of clarification / To clarify",difficulty:"medium",
+context:"Introduces an explanation or correction. Used when something might have been misunderstood or when additional context is needed.",
+examples:["'Ter verduidelijking: het gaat hier om de externe kosten, niet de interne.'","'Ter verduidelijking — mijn eerdere mail was gebaseerd op de concept-versie.'"]},
+{id:82,deck:"email",dutch:"Ik verwijs je door naar...",english:"I'm referring / directing you to...",difficulty:"medium",
+context:"Used to redirect someone to the right person or department. Very common in gemeente emails where different departments handle different matters.",
+examples:["'Voor vragen over de uitvoering verwijs ik je door naar mijn collega Jan.'","'Ik verwijs je door naar de afdeling Publiekszaken voor meer informatie.'"]},
+{id:83,deck:"email",dutch:"Dit is ter uw kennisneming",english:"This is for your information (formal)",difficulty:"hard",
+context:"Very formal written Dutch, used in official letters and reports. Similar to 'ter kennisgeving' but addressed specifically to the reader. Common in council documents.",
+examples:["'Bijgaand ontvangt u de notulen, ter uw kennisneming.'","'Wij sturen u dit overzicht ter uw kennisneming.'"]},
+{id:84,deck:"email",dutch:"Ik neem contact met je op",english:"I'll get in touch with you",difficulty:"easy",
+context:"A clear commitment to follow up. Commonly used in emails to indicate you will reach out when you have more information.",
+examples:["'Zodra ik meer weet, neem ik contact met je op.'","'Ik neem volgende week contact met je op om een afspraak te plannen.'"]},
+{id:85,deck:"email",dutch:"Met het oog op",english:"With a view to / In light of",difficulty:"hard",
+context:"Formal phrase introducing the purpose or context of a request or action. Common in policy documents and official gemeente correspondence.",
+examples:["'Met het oog op de naderende deadline verzoeken wij u spoedig te reageren.'","'Met het oog op de evaluatie sturen wij u bijgaand het meetinstrument.'"]},
+
+// ── MORE MEETING PHRASES ─────────────────────────────────────────────────────
+{id:86,deck:"meeting",dutch:"Even recapituleren",english:"Let's recap / To summarise",difficulty:"medium",
+context:"Used to summarise the key points of a discussion before moving on or closing. Very useful in long meetings to restore clarity.",
+examples:["'Even recapituleren: we hebben besloten X, en Y wordt verder uitgewerkt door Marieke.'","'Voordat we afronden, even recapituleren wat er vandaag is besloten.'"]},
+{id:87,deck:"meeting",dutch:"Dat is een kwestie van prioriteiten stellen",english:"That's a matter of setting priorities",difficulty:"medium",
+context:"Used when there are competing demands and a choice must be made. Introduces a conversation about what matters most.",
+examples:["'We kunnen niet alles tegelijk — dat is een kwestie van prioriteiten stellen.'","'Uiteindelijk is het een kwestie van prioriteiten stellen: wat heeft de meeste impact?'"]},
+{id:88,deck:"meeting",dutch:"Ik mis de onderbouwing",english:"I'm missing the rationale / evidence",difficulty:"hard",
+context:"A direct but professional way to say that a proposal lacks sufficient argumentation or data. Common in Dutch analytical work culture where evidence matters.",
+examples:["'Het voorstel klinkt goed, maar ik mis de onderbouwing.'","'Voordat ik hiermee instem, mis ik de onderbouwing — wat zijn de gegevens?'"]},
+{id:89,deck:"meeting",dutch:"Laten we op koers blijven",english:"Let's stay on track",difficulty:"easy",
+context:"Used when a meeting is drifting off topic. A gentle redirect to the agenda without sounding dismissive of the digression.",
+examples:["'Interessant punt, maar laten we op koers blijven — we hebben nog drie punten te gaan.'","'Even laten we op koers blijven: het gaat vandaag over de uitvoering.'"]},
+{id:90,deck:"meeting",dutch:"Daar kunnen we kort over zijn",english:"We can be brief about that",difficulty:"medium",
+context:"Signals that a topic doesn't need lengthy discussion — the answer or decision is relatively straightforward. Helps keep meetings efficient.",
+examples:["'Agendapunt drie — daar kunnen we kort over zijn: we gaan akkoord.'","'Daar kunnen we kort over zijn: de datum staat vast.'"]},
+{id:91,deck:"meeting",dutch:"Is iedereen het hiermee eens?",english:"Does everyone agree with this?",difficulty:"easy",
+context:"Checks for consensus before moving on. In Dutch consensus-oriented culture (poldermodel), getting everyone on board matters before formalising decisions.",
+examples:["'Is iedereen het hiermee eens? Dan leggen we dit vast.'","'Is iedereen het hiermee eens, of zijn er bezwaren?'"]},
+{id:92,deck:"meeting",dutch:"We gaan het in de praktijk brengen",english:"We're going to put it into practice",difficulty:"easy",
+context:"Signals the transition from planning to execution. Often used at the close of a project planning meeting.",
+examples:["'Het plan is goedgekeurd — nu gaan we het in de praktijk brengen.'","'Genoeg gepraat, we gaan het in de praktijk brengen.'"]},
+{id:93,deck:"meeting",dutch:"Dat valt buiten mijn mandaat",english:"That falls outside my mandate / authority",difficulty:"hard",
+context:"Used to indicate that a decision or action requires a higher authority. Important in municipality settings where formal mandates and decision-making levels are taken seriously.",
+examples:["'Dat kan ik niet zelfstandig beslissen — dat valt buiten mijn mandaat.'","'Voor dit budget is toestemming van het college nodig; het valt buiten mijn mandaat.'"]},
+{id:94,deck:"meeting",dutch:"Kunnen we een knoop doorhakken?",english:"Can we make a decision here?",difficulty:"medium",
+context:"A direct request to stop deliberating and commit to a choice. Used when a discussion has gone on long enough without resolution.",
+examples:["'We draaien al een uur in cirkels — kunnen we een knoop doorhakken?'","'Kunnen we vandaag een knoop doorhakken zodat het team verder kan?'"]},
+{id:95,deck:"meeting",dutch:"Ik vraag me af of...",english:"I wonder whether... / I'm wondering if...",difficulty:"easy",
+context:"A cautious and diplomatic way to raise a doubt or alternative perspective. Less confrontational than stating a direct disagreement.",
+examples:["'Ik vraag me af of deze aanpak haalbaar is binnen de gestelde termijn.'","'Ik vraag me af of we dit al voldoende hebben onderzocht.'"]},
+
+// ── MORE IDIOMS ──────────────────────────────────────────────────────────────
+{id:96,deck:"idioms",dutch:"Iets van de grond krijgen",english:"To get something off the ground",difficulty:"medium",
+context:"Used to describe the process of getting a project or initiative started and running. Implies that getting started is the challenge.",
+examples:["'We zijn al maanden bezig om dit project van de grond te krijgen.'","'Eindelijk krijgen we het programma van de grond.'"]},
+{id:97,deck:"idioms",dutch:"Dat is een ander verhaal",english:"That's a different story / That's another matter",difficulty:"easy",
+context:"Used to distinguish between two different situations. Signals a shift in discussion or a contrast with what was just said.",
+examples:["'De techniek werkt prima, maar de implementatie — dat is een ander verhaal.'","'Dat is een ander verhaal dan wat ons eerder is verteld.'"]},
+{id:98,deck:"idioms",dutch:"Het roer omgooien",english:"To change course / To make a U-turn",difficulty:"hard",
+context:"Literally 'to throw the rudder'. Used when an organisation or project needs a fundamental change of direction. Can be used positively (necessary pivot) or negatively (chaotic change).",
+examples:["'We moeten het roer omgooien — de huidige aanpak werkt niet.'","'Na de evaluatie heeft de directie besloten het roer om te gooien.'"]},
+{id:99,deck:"idioms",dutch:"Iets in goede banen leiden",english:"To channel something properly / To guide something well",difficulty:"hard",
+context:"Used to describe steering a complex process or situation toward a good outcome. Common in management and policy contexts.",
+examples:["'Onze rol is om het participatieproces in goede banen te leiden.'","'Ze hebben het project uitstekend in goede banen geleid.'"]},
+{id:100,deck:"idioms",dutch:"Er staat wat op het spel",english:"There's something at stake",difficulty:"medium",
+context:"Used to emphasise the importance or risk involved in a situation. Signals that the outcome matters and decisions should be taken seriously.",
+examples:["'Er staat wat op het spel — als we dit niet goed doen, heeft dat grote gevolgen.'","'We moeten dit goed aanpakken, want er staat wat op het spel.'"]},
+{id:101,deck:"office",dutch:"Hoe zit dat precies?",english:"How does that work exactly? / What's the situation with that?",difficulty:"easy",
+context:"A casual way to ask for clarification or more detail. Very natural in everyday office conversations when something is unclear.",
+examples:["'Hoe zit dat precies met de nieuwe parkeerregeling?'","'Hoe zit dat precies — moet ik dat zelf aanvragen?'"]},
+{id:102,deck:"office",dutch:"Ik ben even weg",english:"I'll be away for a moment",difficulty:"easy",
+context:"Simple phrase for stepping out of the office or being unavailable briefly. Sets expectations for colleagues.",
+examples:["'Ik ben even weg voor een vergadering — ben om 3 uur terug.'","'Ik ben even weg. Kun je een boodschap aannemen als er iemand belt?'"]},
+{id:103,deck:"email",dutch:"Excuses voor het late antwoord",english:"Apologies for the late reply",difficulty:"easy",
+context:"Standard opening when responding to an email later than expected. Shows awareness and courtesy. Very commonly used in Dutch professional emails.",
+examples:["'Excuses voor het late antwoord — ik was vorige week afwezig.'","'Excuses voor het late antwoord op je e-mail van maandag.'"]},
+{id:104,deck:"meeting",dutch:"Laten we even terugkomen op...",english:"Let's come back to...",difficulty:"easy",
+context:"Used to revisit a point from earlier in the meeting. Ensures nothing important gets lost and shows attentive listening.",
+examples:["'Laten we even terugkomen op het punt van Jan over het budget.'","'Laten we even terugkomen op wat we eerder hebben besproken.'"]},
+{id:105,deck:"idioms",dutch:"Dat gaat als een trein",english:"That's going really well / That's moving fast",difficulty:"medium",
+context:"Literally 'that's going like a train'. Used to describe something that is progressing very smoothly and quickly. A positive, enthusiastic expression.",
+examples:["'Het project gaat als een trein — alles loopt op schema.'","'Dat gaat als een trein! De implementatie is al voor de helft klaar.'"]},
+];
+
+let state = {
+  screen: "home",
+  mode: "flashcard",
+  direction: "nl",
+  decks: ["meeting","office","idioms","email"],
+  filter: "all",
+  deck: [],
+  idx: 0,
+  flipped: false,
+  known: new Set(),
+  learning: new Set(),
+  input: "",
+  feedback: null,
+  mcOptions: [],
+  streak: 0,
+  sessionCorrect: 0,
+  sessionTotal: 0,
+  showContext: false,
+  showInstall: true,
+};
+
+function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
+
+function getWrongOptions(card, direction){
+  const pool = CARDS.filter(c=>c.id!==card.id);
+  return shuffle(pool).slice(0,3).map(c=>direction==="nl"?c.english:c.dutch);
+}
+
+function startGame(){
+  let filtered = CARDS.filter(c=>state.decks.includes(c.deck));
+  if(state.filter!=="all") filtered=filtered.filter(c=>c.difficulty===state.filter);
+  if(filtered.length===0) filtered=CARDS.filter(c=>state.decks.includes(c.deck));
+  state.deck=shuffle(filtered);
+  state.idx=0; state.flipped=false; state.input=""; state.feedback=null;
+  state.showContext=false; state.sessionCorrect=0; state.sessionTotal=0; state.streak=0;
+  state.screen="game";
+  render();
+}
+
+function nextCard(){
+  if(state.idx<state.deck.length-1){
+    state.idx++; state.flipped=false; state.input="";
+    state.feedback=null; state.showContext=false;
+    if(state.mode==="multiplechoice"){
+      const c=state.deck[state.idx];
+      const wrong=getWrongOptions(c,state.direction);
+      const correct=state.direction==="nl"?c.english:c.dutch;
+      state.mcOptions=shuffle([correct,...wrong]);
+    }
+  } else { state.screen="summary"; }
+  render();
+}
+
+function checkFillIn(){
+  const card=state.deck[state.idx];
+  const answer=state.direction==="nl"?card.english:card.dutch;
+  const clean=s=>s.toLowerCase().trim().replace(/[?.!,]/g,"");
+  const correct=clean(state.input)===clean(answer)||(answer.toLowerCase().includes(clean(state.input))&&clean(state.input).length>8);
+  state.feedback=correct?"correct":"wrong";
+  state.sessionTotal++;
+  if(correct){state.sessionCorrect++;state.streak++;}else{state.streak=0;}
+  render();
+}
+
+function checkMC(opt){
+  const card=state.deck[state.idx];
+  const answer=state.direction==="nl"?card.english:card.dutch;
+  const correct=opt===answer;
+  state.feedback=correct?"correct":"wrong_"+opt;
+  state.sessionTotal++;
+  if(correct){state.sessionCorrect++;state.streak++;}else{state.streak=0;}
+  render();
+}
+
+function deckCount(d){return CARDS.filter(c=>c.deck===d).length;}
+function totalSelected(){return CARDS.filter(c=>state.decks.includes(c.deck)).length;}
+
+function render(){
+  const app=document.getElementById("app");
+  const card=state.deck[state.idx];
+  const primary=card?(state.direction==="nl"?card.dutch:card.english):"";
+  const secondary=card?(state.direction==="nl"?card.english:card.dutch):"";
+  const primaryLabel=state.direction==="nl"?"Nederlands":"English";
+  const secondaryLabel=state.direction==="nl"?"English":"Nederlands";
+  const pct=state.deck.length?Math.round((state.idx/state.deck.length)*100):0;
+
+  if(state.screen==="home"){
+    app.innerHTML=`
+    <div class="hdr">
+      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
+      <div class="hdr-right">
+        <span class="btn-sm">${state.known.size} ✓</span>
+        <span class="btn-sm">${state.learning.size} 🔄</span>
+      </div>
+    </div>
+    <div class="scroll">
+      ${state.showInstall?`<div class="install-banner">
+        <p><strong>📱 Install on Android</strong>Tap the Chrome menu (⋮) → "Add to Home Screen" to install this as an app on your phone.</p>
+        <button class="install-close" onclick="state.showInstall=false;render()">×</button>
+      </div>`:""}
+      <div class="home-hero"><h1>Dutch at Work</h1><p>${CARDS.length} phrases · 4 decks · Gemeente Dutch</p></div>
+      
+      <div class="stats-bar">
+        <div class="stat-pill">✓ ${state.known.size} known</div>
+        <div class="stat-pill">🔄 ${state.learning.size} learning</div>
+        <div class="stat-pill">📚 ${totalSelected()} cards</div>
+      </div>
+
+      <div class="section-label">Decks</div>
+      ${Object.entries(DECKS).map(([key,d])=>`
+        <div class="deck-card ${state.decks.includes(key)?"active":""}" onclick="toggleDeck('${key}')">
+          <div class="deck-info">
+            <div class="deck-name">${d.emoji} ${d.name}</div>
+            <div class="deck-count">${deckCount(key)} cards</div>
+          </div>
+          <div class="check ${state.decks.includes(key)?"on":""}">${state.decks.includes(key)?"✓":""}</div>
+        </div>`).join("")}
+
+      <div class="section-label">Game mode</div>
+      <div class="option-row">
+        ${[["flashcard","🃏 Flashcard"],["fillin","✏️ Fill in"],["multiplechoice","☑️ Multiple choice"]].map(([m,l])=>`
+          <button class="opt-btn ${state.mode===m?"active":""}" onclick="state.mode='${m}';render()">${l}</button>`).join("")}
+      </div>
+
+      <div class="section-label">Direction</div>
+      <div class="option-row">
+        <button class="opt-btn ${state.direction==="nl"?"active":""}" onclick="state.direction='nl';render()">🇳🇱 → 🇬🇧</button>
+        <button class="opt-btn ${state.direction==="en"?"active":""}" onclick="state.direction='en';render()">🇬🇧 → 🇳🇱</button>
+      </div>
+
+      <div class="section-label">Difficulty</div>
+      <div class="option-row">
+        ${["all","easy","medium","hard"].map(d=>`
+          <button class="opt-btn ${state.filter===d?"active":""}" onclick="state.filter='${d}';render()">${d==="all"?"All":d.charAt(0).toUpperCase()+d.slice(1)}</button>`).join("")}
+      </div>
+      <div style="height:20px"></div>
+      <button class="btn-primary" onclick="startGame()">Start playing →</button>
+      <div style="height:20px"></div>
+    </div>`;
+  }
+
+  else if(state.screen==="summary"){
+    const pctScore=state.sessionTotal?Math.round((state.sessionCorrect/state.sessionTotal)*100):0;
+    app.innerHTML=`
+    <div class="hdr">
+      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
+    </div>
+    <div class="scroll">
+    <div class="summary">
+      <div class="summary-emoji">🎉</div>
+      <h2>Deck complete!</h2>
+      <p>${state.mode!=="flashcard"?`${state.sessionCorrect} / ${state.sessionTotal} correct (${pctScore}%)`:`${state.known.size} known · ${state.learning.size} still learning`}</p>
+      <div class="summary-grid">
+        <div class="summary-stat"><div class="n">${state.deck.length}</div><div class="l">Cards done</div></div>
+        <div class="summary-stat"><div class="n">${state.known.size}</div><div class="l">Known</div></div>
+        <div class="summary-stat"><div class="n">${state.learning.size}</div><div class="l">Learning</div></div>
+      </div>
+      <div class="summary-btns">
+        <button class="btn" style="flex:1" onclick="state.screen='home';render()">Menu</button>
+        <button class="btn-primary" style="flex:1" onclick="startGame()">Play again</button>
+      </div>
+    </div></div>`;
+  }
+
+  else if(state.screen==="game" && card){
+    const diffClass=`tag-${card.difficulty}`;
+    const deckInfo=DECKS[card.deck];
+    const ctxHtml=state.showContext?`
+      <div class="context-box">
+        <p>${card.context}</p>
+        ${card.examples.map(e=>`<div class="example">${e}</div>`).join("")}
+      </div>`:"";
+
+    let actionHtml="";
+    if(state.mode==="flashcard"){
+      if(!state.flipped){
+        actionHtml=`<div style="margin-top:14px"><button class="btn" onclick="state.flipped=true;render()" style="width:100%">Reveal ${secondaryLabel} →</button></div>
+        <div style="text-align:right;margin-top:8px"><button class="btn-ghost" onclick="nextCard()">Skip →</button></div>`;
+      } else {
+        actionHtml=`<hr class="card-divider">
+        <div class="card-lang">${secondaryLabel}</div>
+        <div style="font-size:16px;color:#444;line-height:1.5">${secondary}</div>
+        <div class="fc-actions">
+          <button class="btn-learning" onclick="state.learning.add(${card.id});state.streak=0;nextCard()">Still learning</button>
+          <button class="btn-known" onclick="state.known.add(${card.id});state.streak++;nextCard()">Got it ✓</button>
+        </div>`;
+      }
+    } else if(state.mode==="fillin"){
+      const fbHtml=state.feedback?`<div class="${state.feedback==="correct"?"feedback-correct":"feedback-wrong"}">${state.feedback==="correct"?"✓ Correct!":"✗ Answer: "+secondary}</div>`:"";
+      actionHtml=`<div style="margin-top:14px">
+        <div style="font-size:12px;color:#888;margin-bottom:6px">Type in ${secondaryLabel}:</div>
+        <input class="fill-input ${state.feedback==="correct"?"correct":state.feedback==="wrong"?"wrong":""}" 
+          id="fill-input" value="${state.input.replace(/"/g,'&quot;')}" 
+          placeholder="Your translation..." ${state.feedback?"disabled":""} 
+          oninput="state.input=this.value"
+          onkeydown="if(event.key==='Enter'&&!state.feedback)checkFillIn();else if(event.key==='Enter'&&state.feedback)nextCard()"/>
+        ${fbHtml}
+        <div style="margin-top:10px">${!state.feedback
+          ?`<button class="btn-primary" onclick="checkFillIn()" ${!state.input.trim()?"disabled":""}>Check</button>`
+          :`<button class="btn-primary" onclick="nextCard()">Next →</button>`}</div>
+      </div>`;
+    } else if(state.mode==="multiplechoice"){
+      const optsHtml=state.mcOptions.map(opt=>{
+        let cls="mc-opt";
+        if(state.feedback){
+          if(opt===secondary) cls+=" correct";
+          else if(state.feedback==="wrong_"+opt) cls+=" wrong-sel";
+        }
+        return `<button class="${cls}" ${state.feedback?"disabled":""} onclick="checkMC('${opt.replace(/'/g,"\\'")}')">${opt}</button>`;
+      }).join("");
+      actionHtml=`<div style="margin-top:14px">${optsHtml}${state.feedback?`<button class="btn-primary" style="margin-top:8px" onclick="nextCard()">Next →</button>`:""}`;
+    }
+
+    app.innerHTML=`
+    <div class="hdr">
+      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
+      <div class="hdr-right">
+        ${state.streak>=2?`<span class="streak">🔥 ${state.streak}</span>`:""}
+        <span class="btn-sm">${state.idx+1}/${state.deck.length}</span>
+        <button class="btn-sm" onclick="state.direction=state.direction==='nl'?'en':'nl';render()">⇄</button>
+        <button class="btn-sm" onclick="state.screen='home';render()">Menu</button>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="top-bar">
+        <span class="tag ${diffClass}">${card.difficulty}</span>
+        <span class="tag tag-deck">${deckInfo.emoji} ${deckInfo.name}</span>
+      </div>
+      <div class="card-box">
+        <div class="card-lang">${primaryLabel}</div>
+        <span class="card-phrase" onclick="state.showContext=!state.showContext;render()" title="Tap for context">${primary}</span>
+        <button class="ctx-btn" onclick="state.showContext=!state.showContext;render()">
+          ${state.showContext?"▲ Hide context":"▼ Context & examples"}
+        </button>
+        ${ctxHtml}
+        ${actionHtml}
+      </div>
+    </div>`;
+
+    if(state.mode==="fillin"&&!state.feedback){
+      const inp=document.getElementById("fill-input");
+      if(inp){setTimeout(()=>inp.focus(),50);}
+    }
+  }
+}
+
+function toggleDeck(key){
+  if(state.decks.includes(key)){
+    if(state.decks.length>1) state.decks=state.decks.filter(d=>d!==key);
+  } else { state.decks.push(key); }
+  render();
+}
+
+window.toggleDeck=toggleDeck;
+window.startGame=startGame;
+window.nextCard=nextCard;
+window.checkFillIn=checkFillIn;
+window.checkMC=checkMC;
+window.state=state;
+
+render();
+</script>
+</body>
+</html>
