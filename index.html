@@ -8,36 +8,45 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="Dutch at Work"/>
 <link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;Dutch at Work&quot;,&quot;short_name&quot;:&quot;Dutch@Work&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;theme_color&quot;:&quot;%23534AB7&quot;,&quot;background_color&quot;:&quot;%23ffffff&quot;}"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🃏%3C/text%3E%3C/svg%3E"/>
 <title>Dutch at Work</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4fb;color:#1a1a2e;min-height:100vh}
 button{font-family:inherit;cursor:pointer}
-input{font-family:inherit}
+button:disabled{cursor:default}
+input,textarea,select{font-family:inherit}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(83,74,183,.08)}
-.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #ebe9f8;background:#fff;position:sticky;top:0;z-index:10}
-.logo{font-size:15px;font-weight:600;color:#534AB7;display:flex;align-items:center;gap:7px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #ebe9f8;background:#fff;position:sticky;top:0;z-index:10;gap:8px}
+.logo{font-size:15px;font-weight:600;color:#534AB7;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .logo-icon{font-size:20px}
-.hdr-right{display:flex;gap:7px;align-items:center}
+.hdr-right{display:flex;gap:6px;align-items:center}
 .scroll{flex:1;overflow-y:auto;padding:16px;padding-bottom:32px}
 .btn{background:#fff;border:1.5px solid #d4d0f0;border-radius:10px;padding:9px 16px;font-size:14px;color:#534AB7;font-weight:500;transition:all .15s}
 .btn:active{transform:scale(.97);background:#f0effe}
 .btn-primary{background:#534AB7;border:none;color:#fff;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:600;width:100%;transition:all .15s}
 .btn-primary:active{transform:scale(.97);background:#3f378f}
 .btn-primary:disabled{opacity:.45}
-.btn-sm{background:#f5f4fb;border:none;border-radius:8px;padding:5px 10px;font-size:12px;color:#534AB7;font-weight:500}
+.btn-sm{background:#f5f4fb;border:none;border-radius:8px;padding:5px 10px;font-size:12px;color:#534AB7;font-weight:500;white-space:nowrap}
 .btn-sm:active{background:#e8e6f8}
+.btn-sm:disabled{opacity:.4}
+.btn-sm.icon{font-size:14px;padding:4px 7px}
+.btn-sm.danger{background:#fcebeb;color:#a32d2d;font-weight:600}
 .btn-ghost{background:none;border:none;padding:4px 8px;font-size:13px;color:#888}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.3px}
 .tag-easy{background:#eaf3de;color:#3b6d11}
 .tag-medium{background:#faeeda;color:#854f0b}
 .tag-hard{background:#fcebeb;color:#a32d2d}
 .tag-deck{background:#eeedfe;color:#534AB7}
+.tag-mode{background:#f5f4fb;color:#666}
 .section-label{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.8px;margin:18px 0 8px}
 .option-row{display:flex;gap:8px;flex-wrap:wrap}
 .opt-btn{flex:1;min-width:78px;text-align:center;background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:10px;padding:9px 8px;font-size:13px;color:#534AB7;font-weight:500;transition:all .15s}
 .opt-btn.active{background:#eeedfe;border-color:#534AB7;color:#3f378f}
 .opt-btn:active{transform:scale(.97)}
+.opt-btn:disabled{opacity:.4}
+.mode-help{font-size:12px;color:#777;margin-top:8px;line-height:1.5}
+.modes .opt-btn{flex:1 1 22%;min-width:0;padding:9px 3px;font-size:12.5px;white-space:nowrap}
 .deck-card{background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:12px;padding:11px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all .15s}
 .deck-card.active{background:#eeedfe;border-color:#534AB7}
 .deck-card:active{transform:scale(.98)}
@@ -50,48 +59,65 @@ input{font-family:inherit}
 .stat-pill .big{font-size:18px;font-weight:700;display:block}
 .progress-wrap{height:5px;background:#ebe9f8;border-radius:3px;margin-bottom:14px}
 .progress-fill{height:5px;border-radius:3px;background:#534AB7;transition:width .3s}
+.progress-fill.done{background:#639922}
 .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px}
 .card-box{background:#fff;border:1.5px solid #ebe9f8;border-radius:16px;padding:20px 18px;margin-bottom:10px;box-shadow:0 2px 12px rgba(83,74,183,.07)}
 .card-lang{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
 .card-phrase{font-size:19px;font-weight:600;color:#1a1a2e;line-height:1.45;border-bottom:2px dashed #c4bef0;padding-bottom:2px;cursor:pointer;display:inline}
 .card-phrase:active{color:#534AB7}
+.phrase-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.phrase-row .card-phrase{margin-right:4px}
 .card-divider{border:none;border-top:1px solid #f0effe;margin:15px 0}
 .context-box{background:#f5f4fb;border-radius:10px;padding:13px 14px;margin-top:12px;font-size:13px;line-height:1.65;color:#444}
 .context-box p{margin-bottom:9px}
 .example{border-left:3px solid #c4bef0;padding-left:10px;color:#555;font-style:italic;margin-bottom:6px;font-size:13px}
+.example-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px}
+.example-row .example{margin-bottom:0;flex:1}
+.example-row .say-btn{width:28px;height:28px;font-size:13px;margin:0}
 .ctx-btn{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;font-weight:500;background:#eeedfe;border:none;border-radius:8px;padding:6px 11px;color:#534AB7}
 .ctx-btn:active{background:#dddaf8}
 .feedback-correct{background:#eaf3de;border-radius:10px;padding:11px 14px;color:#3b6d11;font-size:14px;margin-top:10px;font-weight:500}
 .feedback-close{background:#fef8e7;border-radius:10px;padding:11px 14px;color:#8a6d1a;font-size:14px;margin-top:10px;font-weight:500}
 .feedback-wrong{background:#fcebeb;border-radius:10px;padding:11px 14px;color:#a32d2d;font-size:14px;margin-top:10px;font-weight:500}
+.feedback-correct .say-btn,.feedback-close .say-btn,.feedback-wrong .say-btn{width:28px;height:28px;font-size:13px}
 .fill-input{width:100%;font-size:15px;padding:12px 14px;border-radius:10px;border:1.5px solid #d4d0f0;background:#fff;color:#1a1a2e;outline:none;transition:border .15s}
 .fill-input:focus{border-color:#534AB7}
 .fill-input.correct{border-color:#639922;background:#f6fbee}
 .fill-input.wrong{border-color:#e24b4a;background:#fef5f5}
-.mc-opt{background:#fff;border:1.5px solid #d4d0f0;border-radius:10px;padding:13px 15px;font-size:14px;color:#1a1a2e;text-align:left;width:100%;margin-bottom:8px;transition:all .15s}
+textarea.fill-input{min-height:64px;resize:vertical;line-height:1.45}
+.hint-line{font-size:12px;color:#888;margin-bottom:6px}
+.mc-opt{display:flex;align-items:center;background:#fff;border:1.5px solid #d4d0f0;border-radius:10px;padding:13px 15px;font-size:14px;color:#1a1a2e;text-align:left;width:100%;margin-bottom:8px;transition:all .15s}
 .mc-opt:active:not(:disabled){transform:scale(.98);background:#f0effe}
 .mc-opt.correct{background:#eaf3de;border-color:#639922;color:#3b6d11;font-weight:600}
 .mc-opt.wrong-sel{background:#fcebeb;border-color:#e24b4a;color:#a32d2d}
+.mc-key{display:inline-flex;width:20px;height:20px;border-radius:6px;background:#f0effe;color:#534AB7;font-size:11px;font-weight:700;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0}
 .fc-actions{display:flex;gap:10px;margin-top:12px}
 .btn-learning{flex:1;background:#fff;border:1.5px solid #f09595;color:#a32d2d;border-radius:10px;padding:11px;font-size:14px;font-weight:500}
 .btn-known{flex:1;background:#fff;border:1.5px solid #97c459;color:#3b6d11;border-radius:10px;padding:11px;font-size:14px;font-weight:500}
 .btn-learning:active{background:#fef5f5}
 .btn-known:active{background:#f6fbee}
-.streak{background:#faeeda;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;color:#854f0b}
-.xp{background:#eeedfe;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;color:#534AB7}
+.streak{background:#faeeda;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;color:#854f0b;white-space:nowrap}
+.xp{background:#eeedfe;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:600;color:#534AB7;white-space:nowrap}
 .summary{text-align:center;padding:28px 12px}
 .summary-emoji{font-size:54px;margin-bottom:10px}
 .summary h2{font-size:22px;font-weight:700;margin-bottom:8px}
 .summary p{color:#666;font-size:15px;margin-bottom:22px}
 .summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px}
 .summary-stat{background:#f5f4fb;border-radius:12px;padding:13px 6px}
-.summary-stat .n{font-size:24px;font-weight:700;color:#534AB7}
+.summary-stat .n{font-size:22px;font-weight:700;color:#534AB7}
 .summary-stat .l{font-size:11px;color:#888;margin-top:2px}
 .summary-btns{display:flex;gap:10px}
-.mode-card{background:linear-gradient(135deg,#eeedfe,#f7f6ff);border:1.5px solid #d4d0f0;border-radius:16px;padding:18px 16px;margin-bottom:12px;cursor:pointer;transition:all .15s;text-align:left;width:100%}
+.mode-card{background:linear-gradient(135deg,#eeedfe,#f7f6ff);border:1.5px solid #d4d0f0;border-radius:16px;padding:18px 16px;margin-bottom:12px;cursor:pointer;transition:all .15s;text-align:left;width:100%;display:block}
 .mode-card:active{transform:scale(.98)}
 .mode-card .mc-title{font-size:17px;font-weight:700;color:#3f378f;margin-bottom:4px}
 .mode-card .mc-sub{font-size:13px;color:#666;line-height:1.5}
+.mode-card.review{background:linear-gradient(135deg,#534AB7,#7067d6);border-color:#534AB7}
+.mode-card.review .mc-title{color:#fff}
+.mode-card.review .mc-sub{color:#e6e3ff}
+.mode-card.review.calm{background:linear-gradient(135deg,#eaf3de,#f6fbee);border-color:#cfe3b4}
+.mode-card.review.calm .mc-title{color:#3b6d11}
+.mode-card.review.calm .mc-sub{color:#55703a}
+.badge{display:inline-block;background:#fff;color:#534AB7;border-radius:20px;padding:1px 9px;font-size:13px;margin-left:6px;vertical-align:2px}
 .lesson-row{background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
 .lesson-row:active{transform:scale(.98)}
 .lesson-row.locked{opacity:.5;cursor:default}
@@ -105,17 +131,113 @@ input{font-family:inherit}
 .stage-chip{background:#eeedfe;color:#534AB7;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600}
 .kbd-hint{font-size:11px;color:#aaa;text-align:center;margin-top:10px}
 .kbd-hint kbd{background:#f0effe;border-radius:4px;padding:1px 5px;font-family:inherit;color:#534AB7;font-weight:600}
+@media (hover:none) and (pointer:coarse){.kbd-hint,.mc-key{display:none}}
 .install-banner{background:#eeedfe;border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .install-banner p{font-size:12px;color:#3f378f;line-height:1.5;flex:1}
 .install-close{background:none;border:none;font-size:18px;color:#888;padding:4px}
-.home-hero{text-align:center;padding:18px 0 14px}
+.home-hero{text-align:center;padding:14px 0 12px}
 .home-hero h1{font-size:23px;font-weight:700;margin-bottom:4px}
 .home-hero p{color:#666;font-size:13px}
 .back-link{font-size:13px;color:#534AB7;background:none;border:none;font-weight:500;padding:0;margin-bottom:12px;display:inline-flex;align-items:center;gap:4px}
+.h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.lead{font-size:13px;color:#666;margin-bottom:14px;line-height:1.5}
+.muted{color:#888;font-weight:400;font-size:13px}
+.row-between{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+
+/* listening */
+.say-btn{background:#eeedfe;border:none;border-radius:50%;width:32px;height:32px;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;padding:0;transition:transform .15s,background .15s}
+.say-btn:active{transform:scale(.9);background:#dddaf8}
+.say-btn.slow{background:#f5f4fb;font-size:14px}
+.say-pair{display:inline-flex;gap:4px;flex-shrink:0;vertical-align:middle}
+.reveal-nl .say-pair{margin-right:2px}
+.say-btn.playing,.big-play.playing,.big-slow.playing{background:#534AB7;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(83,74,183,.45)}70%{box-shadow:0 0 0 10px rgba(83,74,183,0)}100%{box-shadow:0 0 0 0 rgba(83,74,183,0)}}
+.big-play-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 8px}
+.big-play{width:78px;height:78px;border-radius:50%;background:#534AB7;color:#fff;border:none;font-size:32px;box-shadow:0 6px 18px rgba(83,74,183,.35)}
+.big-play:active{transform:scale(.94)}
+.big-slow{width:50px;height:50px;border-radius:50%;background:#eeedfe;border:none;font-size:22px}
+.reveal-nl{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:16px;font-weight:600;color:#1a1a2e;background:#f5f4fb;border-radius:10px;padding:8px 10px;line-height:1.4}
+.reveal-nl span{margin-left:4px}
+.requeue{font-size:12px;color:#854f0b;margin-top:8px}
+
+/* sentence builder */
+.build-prompt{font-size:18px;font-weight:600;line-height:1.45}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.answer-line{border-bottom:2px solid #d4d0f0;padding:4px 0 12px;margin:16px 0 14px;min-height:58px;align-items:flex-start}
+.tile{background:#fff;border:1.5px solid #d4d0f0;border-bottom-width:3px;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:500;color:#1a1a2e;transition:transform .1s}
+.tile:active:not(:disabled){transform:translateY(1px)}
+.tile.ok{border-color:#639922;background:#f6fbee;color:#3b6d11}
+.tile.bad{border-color:#e24b4a;background:#fef5f5;color:#a32d2d}
+.placeholder{color:#bbb;font-size:13px;padding-top:10px}
+.build-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* speaking */
+.mic-wrap{text-align:center;margin:16px 0 6px}
+.mic-btn{width:84px;height:84px;border-radius:50%;border:none;background:#534AB7;color:#fff;font-size:34px;box-shadow:0 6px 18px rgba(83,74,183,.35)}
+.mic-btn:active{transform:scale(.94)}
+.mic-btn.listening{background:#e24b4a;animation:pulse-red 1.1s infinite}
+@keyframes pulse-red{0%{box-shadow:0 0 0 0 rgba(226,75,74,.5)}70%{box-shadow:0 0 0 14px rgba(226,75,74,0)}100%{box-shadow:0 0 0 0 rgba(226,75,74,0)}}
+.mic-hint{font-size:12px;color:#888;margin-top:8px}
+.interim{font-size:14px;color:#534AB7;font-style:italic;min-height:20px;margin-top:6px}
+.words{font-size:17px;line-height:1.9;font-weight:600}
+.w-ok{color:#3b6d11;background:#eaf3de;border-radius:5px;padding:1px 4px}
+.w-miss{color:#a32d2d;background:#fcebeb;border-radius:5px;padding:1px 4px;text-decoration:underline wavy #e24b4a}
+.said{font-size:13px;color:#666;margin-top:6px;line-height:1.5}
+
+/* home */
+.goal{background:#f5f4fb;border-radius:14px;padding:11px 14px;margin-bottom:12px}
+.goal-top{display:flex;justify-content:space-between;font-size:13px;color:#534AB7;font-weight:500}
+.potd{border:1.5px solid #ebe9f8;border-radius:16px;padding:14px 16px;margin-bottom:12px;background:#fff}
+.potd-label{font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.potd-nl{font-size:18px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.potd-en{font-size:14px;color:#666;margin:4px 0 10px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.quick{background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:14px;padding:13px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:all .15s}
+.quick:active:not(:disabled){transform:scale(.97);background:#eeedfe}
+.quick:disabled{opacity:.5}
+.q-emoji{font-size:24px;margin-bottom:2px}
+.q-title{font-size:15px;font-weight:700;color:#3f378f}
+.q-sub{font-size:12px;color:#777;line-height:1.35}
+
+/* match game */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-col{display:flex;flex-direction:column;gap:8px}
+.m-tile{background:#fff;border:1.5px solid #d4d0f0;border-bottom-width:3px;border-radius:12px;padding:11px 10px;font-size:14px;min-height:62px;text-align:left;color:#1a1a2e;line-height:1.35;transition:all .15s}
+.m-tile.sel{border-color:#534AB7;background:#eeedfe}
+.m-tile.done{opacity:.35;border-color:#97c459;background:#f6fbee}
+.m-tile.bad{border-color:#e24b4a;background:#fef5f5;animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.timer{font-variant-numeric:tabular-nums}
+
+/* my words + settings */
+.panel{background:#f5f4fb;border-radius:14px;padding:14px;margin-bottom:12px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:600;color:#666;margin-bottom:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chip{background:#f5f4fb;border:1.5px solid #ebe9f8;border-radius:20px;padding:5px 11px;font-size:12px;color:#534AB7;font-weight:500}
+.chip.active{background:#534AB7;color:#fff;border-color:#534AB7}
+.word-item{display:flex;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid #f0effe}
+.word-main{flex:1;min-width:0}
+.word-nl{font-weight:600;font-size:14px}
+.word-en{font-size:12px;color:#777;margin-top:1px}
+.word-meta{display:flex;gap:6px;align-items:center;margin-top:5px}
+.word-meta .tag{font-size:10px;padding:2px 8px}
+.lvl{font-size:9px;color:#534AB7;letter-spacing:1px}
+.lvl.new{font-size:10px;color:#aaa;letter-spacing:0;text-transform:uppercase;font-weight:600}
+.empty{text-align:center;color:#999;font-size:13px;padding:30px 10px}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:14px;color:#1a1a2e}
+.set-row .option-row{flex-wrap:nowrap}
+.set-row .opt-btn{min-width:72px;flex:0 0 auto;padding:7px 10px}
+.note{font-size:12px;color:#777;line-height:1.5;margin-top:6px}
+.warn{background:#fef8e7;color:#8a6d1a;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5;margin-top:6px}
+.ok-line{color:#3b6d11;font-size:14px;font-weight:500}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1a1a2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ───────────────────────── DATA ───────────────────────── */
@@ -123,7 +245,8 @@ const DECKS = {
   meeting:{name:"Meeting phrases",emoji:"🗣️"},
   office:{name:"Daily office chat",emoji:"☕"},
   idioms:{name:"Idioms & expressions",emoji:"💬"},
-  email:{name:"Email & written",emoji:"✉️"}
+  email:{name:"Email & written",emoji:"✉️"},
+  mine:{name:"My words",emoji:"📝"}
 };
 
 const CARDS=[
@@ -286,12 +409,34 @@ const CARDS=[
 {id:150,deck:"email",dutch:"Voor de volledigheid",english:"For the sake of completeness",difficulty:"hard",context:"Introduces extra information that may already be known but should be on record. Common in careful, formal gemeente communication.",examples:["'Voor de volledigheid: de deadline is al eerder gecommuniceerd op 1 maart.'","'Voor de volledigheid stuur ik ook de eerdere correspondentie mee.'"]}
 ];
 
+/* Starter set for "My words" — the Werkwoorden work vocabulary. Editable in the app. */
+const MY_CATS=["Wonen","Sociaal domein","Financieel","Beleid","Digitalisering","Algemeen"];
+const WORK_SEED=[
+{dutch:"witte vlekken",english:"blank spots / gaps",context:"Areas where data, coverage or policy is still missing.",example:"Op het gebied van mobiliteit zijn er nog witte vlekken in onze data.",cat:"Beleid"},
+{dutch:"woningvoorraad",english:"housing stock",context:"The total supply of dwellings in an area.",example:"De gemeente wil de woningvoorraad de komende jaren uitbreiden.",cat:"Wonen"},
+{dutch:"bestaande woningvoorraad",english:"existing housing stock",context:"Homes already built, as opposed to new construction (nieuwbouw).",example:"Verduurzaming van de bestaande woningvoorraad is een grote opgave.",cat:"Wonen"},
+{dutch:"Huisvestingsverordening",english:"Housing Ordinance",context:"Municipal bylaw regulating how (scarce) housing is allocated and distributed.",example:"Volgens de Huisvestingsverordening krijgen bepaalde groepen voorrang bij sociale huurwoningen.",cat:"Wonen"},
+{dutch:"Bestaanszekerheid",english:"livelihood / economic security",context:"Having a stable, sufficient income and the means to live. A central national policy theme.",example:"Het vergroten van de bestaanszekerheid van inwoners is een speerpunt van het beleid.",cat:"Sociaal domein"},
+{dutch:"reikwijdte",english:"scope / reach",context:"The extent of what a rule, policy or project covers.",example:"De reikwijdte van deze regeling is beperkt tot inwoners met een laag inkomen.",cat:"Algemeen"},
+{dutch:"contante waarde(n)",english:"present value(s)",context:"The value today of future cash flows, discounted back to now.",example:"De contante waarde van de toekomstige investeringen is berekend op €5 miljoen.",cat:"Financieel"},
+{dutch:"publieke onrendabele toppen",english:"public unprofitable gap",context:"The portion of an investment that returns won't cover and that public money must bridge — the subsidy that makes a socially desirable but financially unviable project happen.",example:"De publieke onrendabele toppen van het woningbouwproject worden gedekt door een subsidie.",cat:"Financieel"},
+{dutch:"Geraamde kosten",english:"estimated / budgeted costs",context:"Costs projected in advance (ramen = to estimate/budget), before the work is done.",example:"De geraamde kosten voor het project bedroegen €2 miljoen, maar de definitieve begroting valt mogelijk hoger uit.",cat:"Financieel"},
+{dutch:"Gerealiseerde kosten",english:"realised / actual costs",context:"The costs that were actually incurred — compared against the geraamde kosten to see the difference.",example:"De gerealiseerde kosten waren lager dan geraamd, waardoor er budget overbleef.",cat:"Financieel"},
+{dutch:"Declaratiepercentage",english:"claim / declaration rate",context:"The share of an agreed budget or care volume that providers actually invoice (declareren). Not every budgeted euro gets claimed; this tracks the gap.",example:"Het declaratiepercentage van de zorgaanbieders lag dit kwartaal op 85%.",cat:"Financieel"},
+{dutch:"Kostendrijvers",english:"cost drivers",context:"The factors that push costs up.",example:"De belangrijkste kostendrijvers in het sociaal domein zijn de vergrijzing en de complexere zorgvragen.",cat:"Financieel"},
+{dutch:"verzilveringspercentage",english:"take-up / realisation rate",context:"In the Wmo/zorg context: the share of granted entitlements (indicaties) that people actually use. Someone can have an indicatie but not fully 'cash it in' (verzilveren).",example:"Het verzilveringspercentage geeft aan welk deel van de toegekende indicaties daadwerkelijk wordt gebruikt.",cat:"Sociaal domein"},
+{dutch:"Aannames en Beperkingen",english:"Assumptions and Limitations",context:"A standard heading in reports and business cases — aannames = assumptions, beperkingen = limitations/constraints.",example:"In hoofdstuk 3 staan de aannames en beperkingen van het onderzoek beschreven.",cat:"Beleid"},
+{dutch:"worstelen",english:"to struggle / wrestle (with)",context:"worstelen met iets = to struggle with something.",example:"Veel gemeenten worstelen met de financiering van de jeugdzorg.",cat:"Algemeen"},
+{dutch:"afleggen",english:"to render / take / make (context-dependent)",context:"Polysemous. Gemeente-relevant: verantwoording afleggen = to render account / be accountable. Also: een verklaring afleggen (make a statement), een examen afleggen (sit an exam), een afstand afleggen (cover a distance), een bezoek afleggen (pay a visit).",example:"Het college moet verantwoording afleggen aan de gemeenteraad over de uitgaven.",cat:"Algemeen"}
+];
+
 /* ─────────────── LESSONS (auto-built, easy → hard) ─────────────── */
 const DIFF_ORDER={easy:0,medium:1,hard:2};
 const SORTED=[...CARDS].sort((a,b)=>DIFF_ORDER[a.difficulty]-DIFF_ORDER[b.difficulty]||a.id-b.id);
 const LESSON_TITLES=["Eerste stappen","Op kantoor","Aan de slag","In gesprek","De vergadering","Mailverkeer","Verdieping","Tussen de regels","Idiomen & nuance","Meesterschap"];
 const LESSONS=[];
 for(let i=0;i<10;i++){LESSONS.push({num:i+1,title:LESSON_TITLES[i],cards:SORTED.slice(i*15,(i+1)*15)});}
+const CARD_MAP=new Map(CARDS.map(c=>[c.id,c]));
 
 /* ─────────────── SAFE STORAGE ─────────────── */
 const mem={};
@@ -299,14 +444,26 @@ const store={
   get(k){try{const v=localStorage.getItem(k);return v!==null?v:(mem[k]??null);}catch(e){return mem[k]??null;}},
   set(k,v){mem[k]=v;try{localStorage.setItem(k,v);}catch(e){}}
 };
+function DAY(){const n=new Date();return Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);}
 function loadProgress(){
-  try{const p=JSON.parse(store.get("daw_progress")||"{}");
-    return{lessonStars:p.lessonStars||{},known:new Set(p.known||[]),learning:new Set(p.learning||[]),xp:p.xp||0,streakDays:p.streakDays||0,lastPlay:p.lastPlay||null};
-  }catch(e){return{lessonStars:{},known:new Set(),learning:new Set(),xp:0,streakDays:0,lastPlay:null};}
+  let p={};
+  try{p=JSON.parse(store.get("daw_progress")||"{}")||{};}catch(e){p={};}
+  return{
+    lessonStars:p.lessonStars||{},known:new Set(p.known||[]),learning:new Set(p.learning||[]),
+    xp:p.xp||0,streakDays:p.streakDays||0,lastPlay:p.lastPlay||null,
+    srs:(p.srs&&typeof p.srs==="object")?p.srs:{},srsV:p.srsV||0,
+    daily:(p.daily&&typeof p.daily==="object")?p.daily:{day:0,xp:0},goal:p.goal||50,
+    audio:Object.assign({auto:true,voice:"",rate:0.95},p.audio||{}),
+    mine:Array.isArray(p.mine)?p.mine:[],nextMineId:p.nextMineId||10001,
+    mineSeeded:!!p.mineSeeded,wwImported:!!p.wwImported,matchBest:p.matchBest||null
+  };
 }
-function saveProgress(){
-  store.set("daw_progress",JSON.stringify({lessonStars:P.lessonStars,known:[...P.known],learning:[...P.learning],xp:P.xp,streakDays:P.streakDays,lastPlay:P.lastPlay}));
+function serialize(){
+  return{lessonStars:P.lessonStars,known:[...P.known],learning:[...P.learning],xp:P.xp,streakDays:P.streakDays,lastPlay:P.lastPlay,
+    srs:P.srs,srsV:P.srsV,daily:P.daily,goal:P.goal,audio:P.audio,mine:P.mine,nextMineId:P.nextMineId,
+    mineSeeded:P.mineSeeded,wwImported:P.wwImported,matchBest:P.matchBest};
 }
+function saveProgress(){store.set("daw_progress",JSON.stringify(serialize()));}
 function touchStreak(){
   const today=new Date().toDateString();
   if(P.lastPlay===today)return;
@@ -317,10 +474,227 @@ function touchStreak(){
 
 const P=loadProgress();
 
+/* ─────────────── MY WORDS ─────────────── */
+function mineCard(o){
+  const ex=Array.isArray(o.examples)?o.examples:(o.example?[o.example]:[]);
+  return{id:Number(o.id),deck:"mine",dutch:String(o.dutch||"").trim(),english:String(o.english||"").trim(),
+    difficulty:["easy","medium","hard"].includes(o.difficulty)?o.difficulty:"medium",
+    context:String(o.context||"").trim(),examples:ex.map(x=>String(x).trim()).filter(Boolean),
+    cat:String(o.cat||"").trim()||"Algemeen"};
+}
+function findMine(dutch){const k=String(dutch||"").trim().toLowerCase();return P.mine.find(c=>c.dutch.toLowerCase()===k);}
+function addMine(o){
+  const dutch=String(o.dutch||"").trim(),english=String(o.english||"").trim();
+  if(!dutch||!english||findMine(dutch))return null;
+  const c=mineCard({...o,dutch,english,id:P.nextMineId++});
+  P.mine.push(c);return c;
+}
+function initMine(){
+  P.mine=P.mine.filter(c=>c&&c.dutch&&c.english).map(mineCard);
+  P.nextMineId=Math.max(P.nextMineId,...P.mine.map(c=>c.id+1),10001);
+  let changed=false;
+  if(!P.wwImported){
+    /* bring over words from the earlier standalone Werkwoorden page, if it ran on this site */
+    try{
+      const raw=localStorage.getItem("werkwoorden_deck_v1");const arr=raw?JSON.parse(raw):null;
+      if(Array.isArray(arr))arr.forEach(w=>{if(w&&addMine({dutch:w.term,english:w.meaning,context:w.note,examples:w.example?[w.example]:[],cat:w.cat}))changed=true;});
+    }catch(e){}
+    P.wwImported=true;changed=true;
+  }
+  if(!P.mineSeeded){
+    WORK_SEED.forEach(w=>{if(addMine({...w,examples:[w.example]}))changed=true;});
+    P.mineSeeded=true;changed=true;
+  }
+  if(changed)saveProgress();
+}
+function allCards(){return CARDS.concat(P.mine);}
+function cardById(id){id=Number(id);return CARD_MAP.get(id)||P.mine.find(c=>c.id===id)||null;}
+
+/* ─────────────── SPACED REPETITION (Leitner boxes) ─────────────── */
+const BOX_DAYS=[1,1,3,7,14,30,60];
+function srsGrade(id,ok){
+  const t=DAY();const r=P.srs[id]||{b:0,d:t,l:-1};
+  if(ok){if(r.l!==t){r.b=Math.min(r.b+1,6);r.d=t+BOX_DAYS[r.b];}} /* max one step up per day */
+  else{r.b=0;r.d=t+1;}
+  r.l=t;P.srs[id]=r;
+}
+function dueCards(){
+  const t=DAY();
+  return Object.entries(P.srs).filter(([,r])=>r&&r.d<=t)
+    .map(([id,r])=>({c:cardById(id),r})).filter(x=>x.c)
+    .sort((a,b)=>a.r.d-b.r.d||a.r.b-b.r.b).map(x=>x.c);
+}
+function migrateSrs(){
+  if(P.srsV>=1)return;
+  const t=DAY();
+  P.known.forEach(id=>{if(!P.srs[id])P.srs[id]={b:2,d:t+1+Math.floor(Math.random()*4),l:t-1};});
+  P.learning.forEach(id=>{P.srs[id]={b:0,d:t,l:t-1};});
+  P.srsV=1;saveProgress();
+}
+
+/* ─────────────── HELPERS ─────────────── */
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function stripQuotes(s){s=String(s||"").trim();const m=s.match(/^['‘’"“”]([\s\S]*)['‘’"“”]$/);return m?m[1].trim():s;}
+function plainNL(s){return stripQuotes(s).replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim();}
+let toastT=null;
+function toast(msg){
+  const el=document.getElementById("toast");if(!el)return;
+  el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+/* ─────────────── LISTENING: TEXT-TO-SPEECH ─────────────── */
+const TTS={ok:!!window.speechSynthesis&&typeof window.SpeechSynthesisUtterance==="function",voices:[],loaded:false};
+function isNL(l){l=String(l||"").replace("_","-").toLowerCase();return l==="nl"||l.startsWith("nl-");}
+function voiceId(v){return v.voiceURI||v.name;}
+function voiceScore(v){
+  const n=(v.name||"").toLowerCase(),l=String(v.lang||"").replace("_","-").toLowerCase();
+  let s=l==="nl-nl"?10:l.startsWith("nl-be")?3:6;
+  if(/natural|neural|premium|enhanced|wavenet|online/.test(n))s+=6;
+  if(/google/.test(n))s+=4;
+  return s;
+}
+function loadVoices(){
+  if(!TTS.ok)return;
+  let all=[];try{all=speechSynthesis.getVoices()||[];}catch(e){}
+  if(all.length)TTS.loaded=true;
+  TTS.voices=all.filter(v=>isNL(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));
+}
+function currentVoice(){
+  if(!TTS.voices.length)loadVoices();
+  return TTS.voices.find(v=>voiceId(v)===P.audio.voice)||TTS.voices[0]||null;
+}
+/* what the voice actually reads: no quote marks, "heer/mevrouw" → "heer of mevrouw", dashes become pauses */
+function speechText(s){
+  return plainNL(s).replace(/\s*\/\s*/g," of ").replace(/\s*[—–]\s*/g,", ").replace(/([?!.:;]),/g,"$1").replace(/\s+/g," ").trim();
+}
+let SAY=[],playingKey=null,speakSeq=0;
+function sayKey(text,slow){return String(text)+"|"+(slow?1:0);}
+function speak(text,slow,key){
+  if(!TTS.ok)return false;
+  const s=speechText(text);if(!s)return false;
+  const seq=++speakSeq;key=key||sayKey(text,slow);
+  const go=()=>{
+    if(seq!==speakSeq)return;
+    let u;try{u=new SpeechSynthesisUtterance(s);}catch(e){return;}
+    const v=currentVoice();
+    u.lang=v?String(v.lang).replace("_","-"):"nl-NL";
+    if(v)u.voice=v;
+    u.rate=slow?0.65:(P.audio.rate||0.95);
+    u.onend=u.onerror=()=>{if(seq===speakSeq){playingKey=null;markPlaying();}};
+    playingKey=key;markPlaying();
+    try{speechSynthesis.resume();}catch(e){}
+    try{speechSynthesis.speak(u);}catch(e){playingKey=null;markPlaying();}
+  };
+  try{
+    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,90);}
+    else go();
+  }catch(e){return false;}
+  return true;
+}
+function stopSpeech(){speakSeq++;playingKey=null;try{if(TTS.ok)speechSynthesis.cancel();}catch(e){}markPlaying();}
+function markPlaying(){
+  document.querySelectorAll("[data-say]").forEach(b=>{
+    b.classList.toggle("playing",playingKey!==null&&sayKey(SAY[+b.dataset.say],b.dataset.slow==="1")===playingKey);
+  });
+}
+function sayIdx(i,slow){
+  const t=SAY[i];if(t==null)return;
+  if(playingKey===sayKey(t,slow)){stopSpeech();return;} /* tap again to stop */
+  speak(t,!!slow);
+}
+function sayBtn(text,slow){
+  if(!TTS.ok||!text)return"";
+  const i=SAY.push(String(text))-1;
+  return`<button class="say-btn${slow?" slow":""}" data-say="${i}" data-slow="${slow?1:0}" onclick="event.stopPropagation();sayIdx(${i},${slow?1:0})" aria-label="${slow?"Listen slowly":"Listen"}" title="${slow?"Listen slowly":"Listen"}">${slow?"🐢":"🔊"}</button>`;
+}
+function sayPair(text){return TTS.ok&&text?`<span class="say-pair">${sayBtn(text)}${sayBtn(text,true)}</span>`:"";}
+function bigPlay(text){
+  if(!TTS.ok)return`<div class="warn">This browser can't play speech.</div>`;
+  const i=SAY.push(String(text))-1;
+  return`<div class="big-play-wrap"><button class="big-play" data-say="${i}" data-slow="0" onclick="sayIdx(${i},0)" aria-label="Play">🔊</button><button class="big-slow" data-say="${i}" data-slow="1" onclick="sayIdx(${i},1)" aria-label="Play slowly">🐢</button></div>`;
+}
+
+/* ─────────────── SPEAKING: SPEECH RECOGNITION ─────────────── */
+const SRClass=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const ASR={ok:!!SRClass,rec:null};
+function stopListening(){
+  if(ASR.rec){const r=ASR.rec;ASR.rec=null;try{r.abort();}catch(e){}}
+  if(S&&S.spk)S.spk.listening=false;
+}
+function asrMsg(code){
+  return({
+    "not-allowed":"Microphone access is blocked. Allow the microphone for this site in your browser settings, then try again.",
+    "service-not-allowed":"Speech recognition is blocked here. Try Chrome on your laptop or Android phone.",
+    "no-speech":"I didn't hear anything — tap the mic and try again.",
+    "audio-capture":"No microphone found.",
+    "network":"Speech recognition needs an internet connection.",
+    "language-not-supported":"Dutch speech recognition isn't available in this browser.",
+    "unresponsive":"Speech recognition isn't responding in this browser. Try Chrome on your laptop or Android phone.",
+    "nomatch":"I couldn't make that out — try again, a little slower."
+  })[code]||"Something went wrong with speech recognition — try again.";
+}
+function startListening(){
+  if(!ASR.ok)return;
+  const sp=S.spk;
+  if(sp.listening){try{ASR.rec&&ASR.rec.stop();}catch(e){}return;} /* tap again = done talking */
+  stopSpeech();
+  let rec;try{rec=new SRClass();}catch(e){sp.error="unresponsive";render();return;}
+  ASR.rec=rec;
+  rec.lang="nl-NL";rec.interimResults=true;rec.maxAlternatives=4;rec.continuous=false;
+  const card=S.queue[S.idx];
+  let gotResult=false;const finals=[];
+  sp.listening=true;sp.interim="";sp.error=null;
+  const live=()=>S.screen==="play"&&S.queue[S.idx]===card&&ASR.rec===rec;
+  /* some browsers expose the API but never answer — don't leave the mic "listening" forever */
+  const fire=()=>{if(!live()||gotResult)return;ASR.rec=null;try{rec.abort();}catch(e){}sp.listening=false;sp.error="unresponsive";render();};
+  let dog=setTimeout(fire,12000);
+  /* first use: give time to answer the browser's microphone prompt */
+  try{navigator.permissions.query({name:"microphone"}).then(p=>{if(p.state==="prompt"&&!gotResult&&live()){clearTimeout(dog);dog=setTimeout(fire,30000);}}).catch(()=>{});}catch(e){}
+  rec.onresult=e=>{
+    gotResult=true;let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal){const alts=[];for(let k=0;k<r.length;k++)alts.push(r[k].transcript);finals[i]=alts;}
+      else interim+=r[0].transcript;
+    }
+    sp.interim=interim||finals.filter(Boolean).map(a=>a[0]).join(" ");
+    const el=document.getElementById("spk-interim");if(el)el.textContent=sp.interim;
+  };
+  rec.onerror=e=>{if(live()&&e.error!=="aborted")sp.error=e.error||"error";};
+  rec.onend=()=>{
+    clearTimeout(dog);
+    if(!live())return;
+    ASR.rec=null;sp.listening=false;
+    const segs=finals.filter(Boolean);
+    if(segs.length)evalSpeech(segs.length===1?segs[0]:[segs.map(a=>a[0]).join(" ")]);
+    else if(sp.interim&&!sp.error)evalSpeech([sp.interim]);
+    else{if(!sp.error)sp.error="no-speech";render();}
+  };
+  try{rec.start();}catch(e){clearTimeout(dog);ASR.rec=null;sp.listening=false;sp.error="unresponsive";render();return;}
+  render();
+}
+function evalSpeech(alts){
+  const c=S.queue[S.idx];const sp=S.spk;
+  let best=null;
+  for(const a of alts){const r=alignTokens(c.dutch,a,false);if(!best||r.score>best.score)best=r;}
+  sp.attempts++;sp.result=best;sp.error=null;
+  if(!sp.best||best.score>sp.best.score)sp.best=best;
+  render();
+}
+function spkNext(){
+  const c=S.queue[S.idx];const sp=S.spk;
+  stopListening();
+  if(sp&&sp.best){const s=sp.best.score;recordResult(c,s>=0.6,s>=0.85?10:7);}
+  advance();
+}
+
 /* ─────────────── SMART ANSWER MATCHING ─────────────── */
 const CONTRACTIONS={"i'll":"i will","i'm":"i am","i've":"i have","i'd":"i would","it's":"it is","that's":"that is","there's":"there is","what's":"what is","let's":"let us","we'll":"we will","we're":"we are","we've":"we have","you'll":"you will","you're":"you are","you've":"you have","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","haven't":"have not","hasn't":"has not","he's":"he is","she's":"she is","they're":"they are","couldn't":"could not","shouldn't":"should not","wouldn't":"would not"};
 function normalize(str){
-  let s=(str||"").toLowerCase().trim();
+  let s=(str||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();
   s=s.replace(/\(.*?\)/g," ");
   for(const[k,v]of Object.entries(CONTRACTIONS)){s=s.split(k).join(v);}
   s=s.replace(/[?.!,;:'"’‘()\/\-]/g," ").replace(/\s+/g," ").trim();
@@ -340,11 +714,11 @@ function lev(a,b){
   }
   return prev[n];
 }
-/* returns "exact" | "close" | false */
+/* returns "exact" | "close" | false.  " / " separates alternative answers ("Dear Sir/Madam" stays whole) */
 function smartMatch(input,answer){
   const ni=normalize(input);
   if(!ni)return false;
-  const candidates=[answer,...answer.split("/")].map(normalize).filter(x=>x.length>2);
+  const candidates=[answer,...answer.split(/\s+\/\s+/)].map(normalize).filter(x=>x.length>2);
   for(const c of candidates){
     if(ni===c)return"exact";
   }
@@ -360,85 +734,251 @@ function smartMatch(input,answer){
         if(shorter[si]&&(longer[li]===shorter[si]||lev(longer[li],shorter[si])<=1)){si++;}
         else{mism++;}
       }
-      if(mism<=1&&si>=shorter.length-0)return"close";
+      if(mism<=1&&si>=shorter.length)return"close";
     }
   }
   return false;
 }
+/* Dutch comparison for dictation & speaking: ignores case, accents, punctuation and apostrophes */
+function normNL(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’‘`´]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+function dictMatch(input,target){
+  const a=normNL(input),b=normNL(plainNL(target));
+  if(!a)return false;
+  if(a===b)return"exact";
+  return lev(a,b)<=Math.max(1,Math.floor(b.length/10))?"close":false;
+}
+/* word-by-word alignment (LCS) → which words of the target came through */
+function alignTokens(target,said,strict){
+  const eq=(a,b)=>a===b||(!strict&&a.length>3&&b.length>3&&lev(a,b)<=1);
+  const toks=plainNL(target).split(/\s+/).filter(Boolean).map(t=>({disp:t,units:[]}));
+  const T=[];toks.forEach(t=>normNL(t.disp).split(" ").filter(Boolean).forEach(u=>{t.units.push(T.length);T.push(u);}));
+  const A=normNL(said).split(" ").filter(Boolean);
+  const m=T.length,n=A.length;
+  const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)dp[i][j]=eq(T[i],A[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Array(m).fill(false);let i=0,j=0;
+  while(i<m&&j<n){if(eq(T[i],A[j])){hit[i]=true;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++;}
+  return{toks,hit,score:m?hit.filter(Boolean).length/m:0,said:String(said||"").trim()};
+}
+function colorTokens(r){
+  return r.toks.map(t=>{if(!t.units.length)return esc(t.disp);const ok=t.units.every(u=>r.hit[u]);return`<span class="${ok?"w-ok":"w-miss"}">${esc(t.disp)}</span>`;}).join(" ");
+}
+
+/* ─────────────── SENTENCE BUILDER ─────────────── */
+function tilesOf(text){
+  return plainNL(text).split(/\s+/).map(t=>t.replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}]+$/gu,"")).filter(t=>/[\p{L}\p{N}]/u.test(t));
+}
+function buildOptions(c){
+  const p=tilesOf(c.dutch);
+  if(p.length>=4)return[{text:plainNL(c.dutch),ex:false}];
+  const ex=(c.examples||[]).map(stripQuotes).filter(e=>{const n=tilesOf(e).length;return n>=4&&n<=14;}).map(t=>({text:t,ex:true}));
+  if(ex.length)return ex;
+  if(p.length>=3)return[{text:plainNL(c.dutch),ex:false}];
+  return[];
+}
+function canBuild(c){return buildOptions(c).length>0;}
+function setupBuild(c){
+  const o=pick(buildOptions(c));
+  const words=tilesOf(o.text).map((w,i)=>i===0&&/^\p{Lu}\p{Ll}/u.test(w)?w.charAt(0).toLowerCase()+w.slice(1):w);
+  let order=shuffle(words.map((_,i)=>i));
+  for(let t=0;t<12&&order.length>1&&order.every((v,i)=>words[v]===words[i]);t++)order=shuffle(order);
+  S.b={text:o.text,ex:o.ex,words,order,answer:[],res:null};
+}
+function buildTap(i){if(S.feedback||!S.b||S.b.answer.includes(i))return;S.b.answer.push(i);render();}
+function buildRemove(pos){if(S.feedback)return;S.b.answer.splice(pos,1);render();}
+function buildUndo(){if(S.feedback||!S.b||!S.b.answer.length)return;S.b.answer.pop();render();}
+function buildClear(){if(S.feedback)return;S.b.answer=[];render();}
+function buildComplete(){return!!S.b&&S.b.answer.length===S.b.words.length;}
+function buildHint(){if(!S.b)return;if(!S.feedback)S.hintUsed=true;speak(S.b.text);render();}
+function doCheckBuild(){
+  if(S.feedback||!buildComplete())return;
+  const c=S.queue[S.idx];const B=S.b;
+  B.res=B.answer.map((wi,k)=>B.words[wi].toLowerCase()===B.words[k].toLowerCase());
+  const ok=B.res.every(Boolean);
+  S.feedback=ok?"correct":"wrong";
+  recordResult(c,ok,S.hintUsed?6:10);
+  S.autoPending=true; /* hear the whole sentence */
+  render();
+}
 
 /* ─────────────── APP STATE ─────────────── */
 let S={
-  screen:"home", /* home | lessons | practiceSetup | play | lessonSummary | practiceSummary */
-  /* play context */
-  playType:null, /* "lesson" | "practice" */
-  lesson:null,
-  stage:0, stages:[],
-  queue:[], idx:0,
-  mode:"flashcard", direction:"nl",
-  decks:["meeting","office","idioms","email"], filter:"all", source:"all", pMode:"mixed",
-  flipped:false, input:"", feedback:null, feedbackKind:null, mcOptions:[],
-  showContext:false, streak:0, correct:0, total:0, xpEarned:0,
+  screen:"home", /* home | lessons | practiceSetup | play | lessonSummary | practiceSummary | match | matchSummary | mywords | settings */
+  playType:null, /* "lesson" | "practice" | "review" */
+  lesson:null,stage:0,stages:[],
+  queue:[],idx:0,cardMode:"flashcard",sessionMode:"mixed",sessionLabel:"",again:null,requeued:new Set(),
+  direction:"nl",
+  decks:["meeting","office","idioms","email","mine"],filter:"all",source:"all",pMode:"mixed",
+  flipped:false,input:"",feedback:null,feedbackKind:null,mcOptions:[],mcAnswer:"",hintUsed:false,
+  showContext:false,streak:0,correct:0,total:0,xpEarned:0,
+  b:null,spk:null,dict:null,autoPending:false,
+  match:null,myFilter:"Alle",editing:null,bulk:false,confirmDel:null,
   showInstall:store.get("daw_install_seen")!=="1"
 };
 
-function shuffle(a){return[...a].sort(()=>Math.random()-.5)}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+const MODE_INFO={flashcard:"🃏 Flashcard",multiplechoice:"☑️ Choice",fillin:"✏️ Type",listen:"🎧 Listen",dictation:"✍️ Dictation",build:"🧩 Build",speak:"🎤 Speak"};
+const MODE_HELP={
+  mixed:"A different exercise for every card — flashcards, choice, typing, sentence building and (with audio on) listening.",
+  flashcard:"See the phrase, recall the meaning, flip and rate yourself.",
+  multiplechoice:"Pick the right translation from four options.",
+  fillin:"Type the translation. Small typos are fine.",
+  listen:"Hear the Dutch phrase without seeing it, then pick what it means.",
+  dictation:"Hear the Dutch phrase and type exactly what you hear — trains your ear and your spelling.",
+  build:"Put the Dutch words in the right order. Great practice for Dutch word order (verb second, verb at the end).",
+  speak:"Say the phrase out loud. Your browser's speech recognition shows which words came through."
+};
 
-function buildMC(card){
-  const sameDeck=CARDS.filter(c=>c.id!==card.id&&c.deck===card.deck);
-  const pool=sameDeck.length>=3?sameDeck:CARDS.filter(c=>c.id!==card.id);
-  const wrong=shuffle(pool).slice(0,3).map(c=>S.direction==="nl"?c.english:c.dutch);
-  const correct=S.direction==="nl"?card.english:card.dutch;
-  S.mcOptions=shuffle([correct,...wrong]);
+function audioExercises(){return TTS.ok&&P.audio.auto;}
+function mixedModes(c){
+  const m=["flashcard","multiplechoice","fillin"];
+  if(canBuild(c))m.push("build");
+  if(audioExercises())m.push("listen","dictation");
+  return m;
+}
+function fitMode(m,c){
+  if((m==="listen"||m==="dictation")&&!TTS.ok)return"multiplechoice";
+  if(m==="speak"&&!ASR.ok)return"flashcard";
+  if(m==="build"&&!canBuild(c))return"fillin";
+  return m;
+}
+/* review picks harder exercises as a phrase climbs the boxes */
+function reviewMode(c){
+  const b=(P.srs[c.id]||{b:0}).b;
+  let m=b<=1?["flashcard","multiplechoice","listen"]:b<=3?["multiplechoice","listen","build","dictation","fillin"]:["fillin","dictation","build"];
+  m=m.filter(x=>(x!=="listen"&&x!=="dictation")||audioExercises()).filter(x=>x!=="build"||canBuild(c));
+  return m.length?pick(m):"multiplechoice";
+}
+function pickMode(c){
+  if(S.playType==="lesson"){
+    const st=S.stages[S.stage];
+    if(st.mode==="choose")return(audioExercises()&&S.idx%2===1)?"listen":"multiplechoice";
+    return fitMode(st.mode,c);
+  }
+  if(S.playType==="review")return reviewMode(c);
+  const want=S.sessionMode||"mixed";
+  if(want==="mixed")return pick(mixedModes(c));
+  if(want==="listening")return fitMode(pick(["listen","dictation"]),c);
+  return fitMode(want,c);
 }
 
-function currentMode(){
-  if(S.playType==="lesson")return S.stages[S.stage].mode;
-  if(S.pMode==="mixed"){return S._mixedMode;}
-  return S.pMode;
+function buildMC(card,listen){
+  const field=(listen||S.direction==="nl")?"english":"dutch";
+  const pool0=allCards().filter(c=>c.id!==card.id&&c[field]!==card[field]);
+  const same=pool0.filter(c=>c.deck===card.deck);
+  const pool=same.length>=3?same:pool0;
+  const wrong=[];
+  for(const c of shuffle(pool)){if(!wrong.includes(c[field]))wrong.push(c[field]);if(wrong.length===3)break;}
+  S.mcAnswer=card[field];
+  S.mcOptions=shuffle([card[field],...wrong]);
 }
-function rollMixed(){S._mixedMode=shuffle(["flashcard","fillin","multiplechoice"])[0];}
 
 function resetCardState(){
-  S.flipped=false;S.input="";S.feedback=null;S.feedbackKind=null;S.showContext=false;
-  rollMixed();
-  const c=S.queue[S.idx];
-  if(c&&currentMode()==="multiplechoice")buildMC(c);
+  stopListening();
+  S.flipped=false;S.input="";S.feedback=null;S.feedbackKind=null;S.showContext=false;S.hintUsed=false;
+  S.b=null;S.dict=null;S.spk={listening:false,interim:"",result:null,best:null,attempts:0,error:null};
+  const c=S.queue[S.idx];if(!c)return;
+  S.cardMode=pickMode(c);
+  if(S.cardMode==="multiplechoice"||S.cardMode==="listen")buildMC(c,S.cardMode==="listen");
+  if(S.cardMode==="build")setupBuild(c);
+  S.autoPending=true;
 }
 
-/* ─────────────── LESSON FLOW ─────────────── */
+/* ─────────────── SESSIONS ─────────────── */
+function startSession(type,cards,opt){
+  opt=opt||{};
+  stopSpeech();stopListening();
+  S.playType=type;S.lesson=opt.lesson||null;S.stages=opt.stages||[];S.stage=0;
+  S.sessionMode=opt.mode||"mixed";S.sessionLabel=opt.label||"";
+  S.queue=cards.slice();S.idx=0;S.correct=0;S.total=0;S.streak=0;S.xpEarned=0;S.requeued=new Set();
+  S.screen="play";resetCardState();render();
+}
 function startLesson(n){
   const lesson=LESSONS[n-1];
-  S.playType="lesson";S.lesson=lesson;
-  S.stages=[
+  const stages=[
     {mode:"flashcard",label:"Leren",cards:shuffle(lesson.cards)},
-    {mode:"multiplechoice",label:"Kiezen",cards:shuffle(lesson.cards)},
+    {mode:"choose",label:"Kiezen",cards:shuffle(lesson.cards)},
+    {mode:"build",label:"Zinsbouw",cards:shuffle(lesson.cards.filter(canBuild)).slice(0,5)},
     {mode:"fillin",label:"Typen",cards:shuffle(lesson.cards).slice(0,10)}
-  ];
-  S.stage=0;S.queue=S.stages[0].cards;S.idx=0;
-  S.correct=0;S.total=0;S.streak=0;S.xpEarned=0;
-  S.screen="play";resetCardState();render();
+  ].filter(s=>s.cards.length);
+  S.again=()=>startLesson(n);
+  startSession("lesson",stages[0].cards,{lesson,stages});
 }
-
+function practicePool(){
+  let p=allCards().filter(c=>S.decks.includes(c.deck));
+  if(S.filter!=="all")p=p.filter(c=>c.difficulty===S.filter);
+  if(S.source==="learning")p=p.filter(c=>P.learning.has(c.id));
+  if(S.pMode==="build")p=p.filter(canBuild);
+  return p;
+}
 function startPractice(){
-  let pool=CARDS.filter(c=>S.decks.includes(c.deck));
-  if(S.filter!=="all")pool=pool.filter(c=>c.difficulty===S.filter);
-  if(S.source==="learning")pool=pool.filter(c=>P.learning.has(c.id));
-  if(pool.length===0){alert("No cards match — try different filters, or play some lessons first to collect 'still learning' cards.");return;}
-  S.playType="practice";S.lesson=null;S.stages=[];
-  S.queue=shuffle(pool);S.idx=0;
-  S.correct=0;S.total=0;S.streak=0;S.xpEarned=0;
-  S.screen="play";resetCardState();render();
+  const pool=practicePool();
+  if(!pool.length){toast("No cards match — try other filters, or play some lessons first.");return;}
+  S.again=startPractice;
+  startSession("practice",shuffle(pool),{mode:S.pMode,label:"🎯 Practice"});
 }
+function startReview(){
+  const due=dueCards();
+  if(!due.length){toast("Nothing due right now — all caught up ✓");return;}
+  S.again=null;
+  startSession("review",due.slice(0,20),{label:"🔁 Review"});
+}
+function unlockedLessonCards(){
+  let max=1;
+  for(let n=2;n<=10;n++){if((P.lessonStars[n-1]||0)>0)max=n;else break;}
+  return LESSONS.slice(0,max).flatMap(L=>L.cards);
+}
+function quickPool(){return unlockedLessonCards().concat(P.mine);}
+const QUICK={
+  listening:{label:"🎧 Luisteren",mode:"listening",n:10},
+  speaking:{label:"🎤 Spreken",mode:"speak",n:8},
+  build:{label:"🧩 Zinsbouw",mode:"build",n:8}
+};
+function startQuick(kind){
+  const q=QUICK[kind];
+  if(kind==="listening"&&!TTS.ok){toast("This browser can't play speech.");return;}
+  if(kind==="speaking"&&!ASR.ok){toast("Speech recognition isn't supported here — try Chrome.");return;}
+  let pool=quickPool();
+  if(kind==="build")pool=pool.filter(canBuild);
+  /* phrases you're still learning first */
+  const weak=shuffle(pool.filter(c=>P.learning.has(c.id))),rest=shuffle(pool.filter(c=>!P.learning.has(c.id)));
+  const cards=weak.slice(0,Math.ceil(q.n/2)).concat(rest).slice(0,q.n);
+  S.again=()=>startQuick(kind);
+  startSession("practice",shuffle(cards),{mode:q.mode,label:q.label});
+}
+function practiseMine(){
+  if(!P.mine.length)return;
+  S.again=practiseMine;
+  startSession("practice",shuffle(P.mine),{mode:"mixed",label:"📝 My words"});
+}
+function again(){if(S.again)S.again();else go("home");}
 
-function award(xp){P.xp+=xp;S.xpEarned+=xp;touchStreak();saveProgress();}
+function award(xp){
+  P.xp+=xp;S.xpEarned+=xp;
+  const t=DAY();if(P.daily.day!==t)P.daily={day:t,xp:0};
+  const before=P.daily.xp;P.daily.xp+=xp;
+  if(before<P.goal&&P.daily.xp>=P.goal)setTimeout(()=>toast("🎯 Daily goal reached — goed bezig!"),350);
+  touchStreak();saveProgress();
+}
+function todayXp(){return P.daily.day===DAY()?P.daily.xp:0;}
+function recordResult(c,ok,xp,scored){
+  if(scored!==false){S.total++;if(ok)S.correct++;}
+  if(ok){S.streak++;P.known.add(c.id);P.learning.delete(c.id);}
+  else{S.streak=0;P.learning.add(c.id);P.known.delete(c.id);}
+  srsGrade(c.id,ok);
+  if(ok)award(xp);else{touchStreak();saveProgress();}
+  if(!ok&&S.playType==="review"&&!S.requeued.has(c.id)){S.requeued.add(c.id);S.queue.push(c);}
+}
 
 function advance(){
+  stopListening();
   if(S.idx<S.queue.length-1){S.idx++;resetCardState();render();return;}
   /* end of queue */
   if(S.playType==="lesson"&&S.stage<S.stages.length-1){
-    S.stage++;S.queue=S.stages[S.stage].cards;S.idx=0;resetCardState();render();return;
+    S.stage++;S.queue=S.stages[S.stage].cards.slice();S.idx=0;resetCardState();
+    toast(`Stap ${S.stage+1}: ${S.stages[S.stage].label}`);
+    render();return;
   }
+  stopSpeech();
   if(S.playType==="lesson"){
     const acc=S.total?S.correct/S.total:0;
     const stars=acc>=.9?3:acc>=.7?2:1;
@@ -451,292 +991,724 @@ function advance(){
   S.screen="practiceSummary";render();
 }
 
-function answerFlash(knownIt){
-  const c=S.queue[S.idx];
-  if(knownIt){P.known.add(c.id);P.learning.delete(c.id);S.streak++;award(5);}
-  else{P.learning.add(c.id);P.known.delete(c.id);S.streak=0;touchStreak();saveProgress();}
-  advance();
-}
+function flip(){S.flipped=true;if(S.direction==="en")S.autoPending=true;render();}
+function answerFlash(knownIt){const c=S.queue[S.idx];recordResult(c,knownIt,5,false);advance();}
 function doCheckFill(){
+  if(S.feedback)return;
   const c=S.queue[S.idx];
   const ans=S.direction==="nl"?c.english:c.dutch;
   const m=smartMatch(S.input,ans);
-  S.total++;
-  if(m){S.correct++;S.streak++;S.feedback="correct";S.feedbackKind=m;award(m==="exact"?10:8);P.known.add(c.id);P.learning.delete(c.id);}
-  else{S.streak=0;S.feedback="wrong";P.learning.add(c.id);P.known.delete(c.id);touchStreak();saveProgress();}
+  S.feedback=m?"correct":"wrong";S.feedbackKind=m||null;
+  recordResult(c,!!m,m==="exact"?10:8);
+  if(S.direction==="en")S.autoPending=true;
+  render();
+}
+function doCheckDictation(){
+  if(S.feedback)return;
+  const c=S.queue[S.idx];
+  const m=dictMatch(S.input,c.dutch);
+  S.feedback=m?"correct":"wrong";S.feedbackKind=m||null;
+  S.dict=alignTokens(c.dutch,S.input,true);
+  recordResult(c,!!m,m==="exact"?12:9);
   render();
 }
 function doCheckMC(i){
-  const c=S.queue[S.idx];
-  const ans=S.direction==="nl"?c.english:c.dutch;
-  const opt=S.mcOptions[i];
-  S.total++;
-  if(opt===ans){S.correct++;S.streak++;S.feedback="correct";award(10);P.known.add(c.id);P.learning.delete(c.id);}
-  else{S.streak=0;S.feedback="wrong_"+i;P.learning.add(c.id);P.known.delete(c.id);touchStreak();saveProgress();}
+  if(S.feedback)return;
+  const c=S.queue[S.idx];const opt=S.mcOptions[i];
+  if(opt==null)return;
+  const ok=opt===S.mcAnswer;
+  S.feedback=ok?"correct":"wrong_"+i;
+  recordResult(c,ok,10);
+  if(S.cardMode==="multiplechoice"&&S.direction==="en")S.autoPending=true;
   render();
+}
+function syncCheck(){const b=document.getElementById("chk");if(b)b.disabled=!S.input.trim();}
+function toggleCtx(){S.showContext=!S.showContext;render();}
+function flipDirection(){S.direction=S.direction==="nl"?"en":"nl";resetCardState();render();}
+function exitPlay(){stopSpeech();stopListening();S.match=null;go("home");}
+function go(screen){S.screen=screen;S.editing=null;S.bulk=false;S.confirmDel=null;render();}
+function replayMain(){
+  const c=S.queue[S.idx];if(!c||!TTS.ok)return;
+  const m=S.cardMode,nl=S.direction==="nl";
+  if(m==="build"){if(S.feedback)speak(S.b.text);else buildHint();return;}
+  if(m==="listen"||m==="dictation"||nl||S.flipped||S.feedback||(m==="speak"&&S.spk.attempts))speak(c.dutch);
+}
+function autoPlay(){
+  if(!S.autoPending)return;S.autoPending=false;
+  if(!TTS.ok)return;
+  const c=S.queue[S.idx];if(!c)return;
+  const m=S.cardMode,nl=S.direction==="nl";
+  let t=null;
+  if(m==="listen"||m==="dictation"){if(!S.feedback)t=c.dutch;}
+  else if(!P.audio.auto)return;
+  else if(m==="flashcard"){if(nl||S.flipped)t=c.dutch;}
+  else if(m==="multiplechoice"||m==="fillin"){if(nl?!S.feedback:!!S.feedback)t=c.dutch;}
+  else if(m==="build"){if(S.feedback)t=S.b.text;}
+  else if(m==="speak"){if(nl&&!S.spk.attempts)t=c.dutch;}
+  if(t)speak(t);
+}
+
+/* ─────────────── MATCH GAME (KOPPELEN) ─────────────── */
+let matchTimer=null;
+function startMatch(){
+  const seenNL=new Set(),seenEN=new Set(),pool=[];
+  for(const c of shuffle(quickPool())){
+    const a=c.dutch.toLowerCase(),b=c.english.toLowerCase();
+    if(seenNL.has(a)||seenEN.has(b))continue;
+    seenNL.add(a);seenEN.add(b);pool.push(c);
+    if(pool.length===6)break;
+  }
+  if(pool.length<3){toast("Play a lesson or add some words first");return;}
+  stopSpeech();
+  const ids=pool.map(c=>c.id);
+  S.match={ids,L:shuffle(ids),R:shuffle(ids),sel:null,done:new Set(),bad:null,mistakes:0,t0:Date.now(),t1:null};
+  S.xpEarned=0;S.screen="match";render();
+}
+function matchTap(side,id){
+  const M=S.match;if(!M||M.t1||M.done.has(id))return;
+  if(side==="L"&&P.audio.auto){const c=cardById(id);if(c)speak(c.dutch);}
+  if(!M.sel||M.sel.side===side){M.sel=(M.sel&&M.sel.side===side&&M.sel.id===id)?null:{side,id};render();return;}
+  const L=side==="L"?id:M.sel.id,R=side==="R"?id:M.sel.id;
+  M.sel=null;
+  if(L===R){
+    M.done.add(L);
+    if(M.done.size===M.ids.length){M.t1=Date.now();finishMatch();return;}
+    render();
+  }else{
+    M.mistakes++;M.bad={L,R};render();
+    setTimeout(()=>{if(S.match===M&&M.bad&&M.bad.L===L&&M.bad.R===R){M.bad=null;if(S.screen==="match")render();}},600);
+  }
+}
+function finishMatch(){
+  const M=S.match;
+  M.secs=Math.max(1,Math.round((M.t1-M.t0)/1000));
+  M.xp=Math.max(5,25-M.mistakes*3);
+  award(M.xp);
+  M.newBest=!P.matchBest||M.secs<P.matchBest;
+  if(M.newBest)P.matchBest=M.secs;
+  saveProgress();
+  S.screen="matchSummary";render();
+}
+function matchElapsed(){const M=S.match;if(!M)return 0;return Math.floor(((M.t1||Date.now())-M.t0)/1000);}
+function fmtTime(s){s=Math.max(0,s|0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function syncMatchTimer(){
+  if(S.screen==="match"&&!matchTimer)matchTimer=setInterval(()=>{const el=document.getElementById("mtime");if(el)el.textContent="⏱ "+fmtTime(matchElapsed());},500);
+  if(S.screen!=="match"&&matchTimer){clearInterval(matchTimer);matchTimer=null;}
+}
+
+/* ─────────────── MY WORDS: EDITING ─────────────── */
+function val(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+function openWordForm(x){S.editing=x;S.bulk=false;S.confirmDel=null;render();}
+function toggleBulk(){S.bulk=!S.bulk;S.editing=null;S.confirmDel=null;render();}
+function setMyFilter(i){S.myFilter=(S._cats||[])[i]||"Alle";S.confirmDel=null;render();}
+function saveWord(){
+  const nl=val("f-nl"),en=val("f-en"),ex=val("f-ex"),note=val("f-note"),cat=val("f-cat");
+  if(!nl||!en){toast("Fill in the Dutch word and its meaning");return;}
+  if(S.editing==="new"){
+    if(!addMine({dutch:nl,english:en,context:note,examples:ex?[ex]:[],cat})){toast(`“${nl}” is already in your list`);return;}
+    toast("Added ✓");
+  }else{
+    const c=P.mine.find(x=>x.id===S.editing);if(!c)return;
+    if(P.mine.some(x=>x.id!==c.id&&x.dutch.toLowerCase()===nl.toLowerCase())){toast(`“${nl}” is already in your list`);return;}
+    c.dutch=nl;c.english=en;c.context=note;c.cat=cat||"Algemeen";
+    c.examples=ex?[ex,...c.examples.slice(1)]:c.examples.slice(1);
+    toast("Saved ✓");
+  }
+  S.editing=null;saveProgress();render();
+}
+function saveBulk(){
+  const cat=val("f-bcat")||"Algemeen";let added=0,skipped=0;
+  const sep=/\s*=\s*|\t+|\s+[-–—]\s+/;
+  for(const line of val("f-bulk").split(/\r?\n/)){
+    if(!line.trim())continue;
+    const bar=line.indexOf("|");
+    const main=bar>=0?line.slice(0,bar):line,ex=bar>=0?line.slice(bar+1).trim():"";
+    const m=main.match(sep);
+    if(!m){skipped++;continue;}
+    const nl=main.slice(0,m.index).trim(),en=main.slice(m.index+m[0].length).trim();
+    if(addMine({dutch:nl,english:en,examples:ex?[ex]:[],cat}))added++;else skipped++;
+  }
+  saveProgress();
+  if(added){S.bulk=false;toast(`Added ${added} word${added>1?"s":""}${skipped?` · skipped ${skipped}`:""} ✓`);}
+  else toast("Nothing added — use one word per line: Dutch = English");
+  render();
+}
+function delWord(id){
+  if(S.confirmDel!==id){S.confirmDel=id;render();return;}
+  P.mine=P.mine.filter(x=>x.id!==id);
+  delete P.srs[id];P.known.delete(id);P.learning.delete(id);
+  S.confirmDel=null;saveProgress();toast("Deleted");render();
+}
+
+/* ─────────────── SETTINGS & BACKUP ─────────────── */
+function toggleAuto(){
+  P.audio.auto=!P.audio.auto;saveProgress();
+  if(!P.audio.auto)stopSpeech();
+  toast(P.audio.auto?"🔊 Auto-play on":"🔇 Auto-play off — tap 🔊 to listen");
+  render();
+}
+function setAudio(k,v){P.audio[k]=v;saveProgress();render();}
+function setVoice(id){P.audio.voice=id;saveProgress();testVoice();}
+function testVoice(){speak("Goedemorgen! Zullen we even afstemmen over de planning?");}
+function setGoal(g){P.goal=g;saveProgress();render();}
+function exportData(){
+  const data={app:"dutch-at-work",version:2,exported:new Date().toISOString(),progress:serialize()};
+  const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=`dutch-at-work-backup-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  toast("Backup downloaded ✓");
+}
+function importData(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{const d=JSON.parse(r.result);mergeProgress(d&&d.progress?d.progress:d);saveProgress();toast("Backup imported and merged ✓");render();}
+    catch(e){toast("That file isn't a Dutch at Work backup");}
+  };
+  r.readAsText(file);
+}
+/* merge, never overwrite: best stars, highest XP, newest review state per phrase, words combined */
+function mergeProgress(p){
+  if(!p||typeof p!=="object"||!("xp" in p||"mine" in p||"srs" in p||"known" in p))throw new Error("not a backup");
+  for(const[k,v]of Object.entries(p.lessonStars||{}))P.lessonStars[k]=Math.max(P.lessonStars[k]||0,v|0);
+  P.xp=Math.max(P.xp,p.xp|0);
+  if(p.lastPlay&&(!P.lastPlay||new Date(p.lastPlay)>new Date(P.lastPlay))){P.lastPlay=p.lastPlay;P.streakDays=p.streakDays|0;}
+  else if(p.lastPlay&&p.lastPlay===P.lastPlay)P.streakDays=Math.max(P.streakDays,p.streakDays|0);
+  const idMap={};
+  (Array.isArray(p.mine)?p.mine:[]).forEach(w=>{
+    if(!w||!w.dutch)return;
+    const have=findMine(w.dutch);
+    if(have)idMap[w.id]=have.id;
+    else{const c=addMine({dutch:w.dutch,english:w.english,context:w.context,examples:w.examples,cat:w.cat,difficulty:w.difficulty});if(c)idMap[w.id]=c.id;}
+  });
+  const mapId=id=>{id=Number(id);if(id>=10001)return idMap[id]??null;return CARD_MAP.has(id)?id:null;};
+  (p.known||[]).forEach(id=>{const m=mapId(id);if(m!=null)P.known.add(m);});
+  (p.learning||[]).forEach(id=>{const m=mapId(id);if(m!=null&&!P.known.has(m))P.learning.add(m);});
+  for(const[id,r]of Object.entries(p.srs||{})){
+    const m=mapId(id);if(m==null||!r)continue;
+    const cur=P.srs[m];
+    if(!cur||(r.l|0)>(cur.l|0))P.srs[m]={b:Math.min(6,Math.max(0,r.b|0)),d:r.d|0,l:r.l|0};
+  }
+  if(p.matchBest&&(!P.matchBest||p.matchBest<P.matchBest))P.matchBest=p.matchBest;
+  P.srsV=Math.max(P.srsV,p.srsV|0);
 }
 
 /* ─────────────── KEYBOARD ─────────────── */
 document.addEventListener("keydown",e=>{
   if(S.screen!=="play")return;
-  const inInput=e.target&&e.target.tagName==="INPUT";
-  const mode=currentMode();
+  const tag=e.target&&e.target.tagName;
+  const inInput=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT";
+  const mode=S.cardMode;
   if(inInput){
-    if(e.key==="Enter"){e.preventDefault();if(!S.feedback&&S.input.trim())doCheckFill();else if(S.feedback)advance();}
+    if(e.key==="Enter"){
+      e.preventDefault();
+      if(!S.feedback&&S.input.trim()){if(mode==="dictation")doCheckDictation();else doCheckFill();}
+      else if(S.feedback)advance();
+    }else if(e.key===" "&&e.ctrlKey){e.preventDefault();replayMain();}
     return;
   }
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="r"||e.key==="R"){e.preventDefault();replayMain();return;}
+  if((mode==="multiplechoice"||mode==="listen")&&!S.feedback&&/^[1-4]$/.test(e.key)){e.preventDefault();doCheckMC(+e.key-1);return;}
+  if(mode==="build"&&!S.feedback&&e.key==="Backspace"){e.preventDefault();buildUndo();return;}
   if(e.key!=="Enter"&&e.key!==" ")return;
   e.preventDefault();
-  if(mode==="flashcard"){
-    if(!S.flipped){S.flipped=true;render();}
-    else{answerFlash(true);} /* Enter/Space = got it */
-  }else if(S.feedback){advance();}
+  if(mode==="flashcard"){if(!S.flipped)flip();else answerFlash(true);} /* Enter/Space = got it */
+  else if(mode==="build"&&!S.feedback){if(buildComplete())doCheckBuild();}
+  else if(mode==="speak"){if(S.spk.attempts&&!S.spk.listening)spkNext();}
+  else if(S.feedback)advance();
 });
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&ASR.rec){stopListening();if(S.screen==="play")render();}});
 
 /* ─────────────── RENDER ─────────────── */
 function starStr(n){return"★".repeat(n)+"☆".repeat(3-n);}
 function lessonProgressPct(){const done=Object.keys(P.lessonStars).length;return Math.round(done/10*100);}
+function hdr(right){return`<div class="hdr"><div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div><div class="hdr-right">${right}</div></div>`;}
+function audioToggle(){return TTS.ok?`<button class="btn-sm icon" onclick="toggleAuto()" aria-label="Auto-play audio" title="Auto-play audio: ${P.audio.auto?"on":"off"}">${P.audio.auto?"🔊":"🔇"}</button>`:"";}
+function hdrStd(){
+  return hdr(`${P.streakDays>1?`<span class="streak">🔥 ${P.streakDays}d</span>`:""}<span class="xp">⭐ ${P.xp} XP</span>${audioToggle()}<button class="btn-sm icon" onclick="go('settings')" aria-label="Settings" title="Settings">⚙️</button>`);
+}
+function contextBox(c){
+  const ex=c.examples||[];
+  return`<div class="context-box">${c.context?`<p>${esc(c.context)}</p>`:""}${ex.map(e=>`<div class="example-row">${sayBtn(e)}<div class="example">${esc(e)}</div></div>`).join("")}${!c.context&&!ex.length?`<p style="color:#999">No context added yet.</p>`:""}</div>`;
+}
 
+function renderHome(){
+  const due=dueCards().length;
+  const tx=todayXp(),goalPct=Math.min(100,Math.round(tx/P.goal*100));
+  const potd=CARDS[DAY()%CARDS.length],ex=potd.examples[0];
+  return`${hdrStd()}
+  <div class="scroll">
+    ${S.showInstall?`<div class="install-banner"><p><strong>📱 Tip:</strong> Chrome menu (⋮) → "Add to Home Screen" to install as an app.</p><button class="install-close" onclick="S.showInstall=false;store.set('daw_install_seen','1');render()" aria-label="Close">×</button></div>`:""}
+    <div class="home-hero"><h1>Dutch at Work</h1><p>${CARDS.length} phrases · 10 lessons · ${P.mine.length} of your own words</p></div>
+    <div class="goal">
+      <div class="goal-top"><span>🎯 Today's goal</span><span><b>${tx}</b> / ${P.goal} XP${goalPct>=100?" ✓":""}</span></div>
+      <div class="progress-wrap" style="margin:7px 0 0"><div class="progress-fill${goalPct>=100?" done":""}" style="width:${goalPct}%"></div></div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill"><span class="big">${P.known.size}</span>known</div>
+      <div class="stat-pill"><span class="big">${P.learning.size}</span>learning</div>
+      <div class="stat-pill"><span class="big">${Object.keys(P.lessonStars).length}/10</span>lessons</div>
+      <div class="stat-pill"><span class="big">${P.xp}</span>XP</div>
+    </div>
+    <button class="mode-card review${due?"":" calm"}" onclick="startReview()">
+      <div class="mc-title">🔁 Daily review${due?`<span class="badge">${due}</span>`:""}</div>
+      <div class="mc-sub">${due?`${due} phrase${due>1?"s":""} due today. Each phrase comes back just before you'd forget it.`:"All caught up ✓ Phrases you practise come back here at growing intervals: 1 → 3 → 7 → 14 → 30 days."}</div>
+    </button>
+    <div class="potd">
+      <div class="potd-label">💡 Phrase of the day</div>
+      <div class="potd-nl"><span>${esc(potd.dutch)}</span>${sayPair(potd.dutch)}</div>
+      <div class="potd-en">${esc(potd.english)}</div>
+      ${ex?`<div class="example-row">${sayBtn(ex)}<div class="example">${esc(ex)}</div></div>`:""}
+    </div>
+    <button class="mode-card" onclick="go('lessons')">
+      <div class="mc-title">📚 Learning journey</div>
+      <div class="mc-sub">10 step-by-step lessons from easy to advanced. Learn → Choose & listen → Build sentences → Type. Earn stars and unlock the next level.</div>
+      <div class="progress-wrap" style="margin:10px 0 0"><div class="progress-fill" style="width:${lessonProgressPct()}%"></div></div>
+    </button>
+    <button class="mode-card" onclick="go('practiceSetup')">
+      <div class="mc-title">🎯 Free practice</div>
+      <div class="mc-sub">Pick decks, difficulty, direction and one of 7 exercise types — or mix them all.</div>
+    </button>
+    <div class="section-label">Quick games</div>
+    <div class="quick-grid">
+      <button class="quick" onclick="startQuick('listening')" ${TTS.ok?"":"disabled"}><span class="q-emoji">🎧</span><span class="q-title">Luisteren</span><span class="q-sub">${TTS.ok?"Hear it, then choose or type it":"Needs a browser with speech"}</span></button>
+      <button class="quick" onclick="startQuick('speaking')" ${ASR.ok?"":"disabled"}><span class="q-emoji">🎤</span><span class="q-title">Spreken</span><span class="q-sub">${ASR.ok?"Say it out loud, get feedback":"Needs Chrome or Safari"}</span></button>
+      <button class="quick" onclick="startQuick('build')"><span class="q-emoji">🧩</span><span class="q-title">Zinsbouw</span><span class="q-sub">Put the words in the right order</span></button>
+      <button class="quick" onclick="startMatch()"><span class="q-emoji">🔗</span><span class="q-title">Koppelen</span><span class="q-sub">${P.matchBest?`Match 6 pairs · best ${fmtTime(P.matchBest)}`:"Match 6 pairs against the clock"}</span></button>
+    </div>
+    <button class="mode-card" onclick="go('mywords')">
+      <div class="mc-title">📝 My words${P.mine.length?`<span class="badge" style="background:#534AB7;color:#fff">${P.mine.length}</span>`:""}</div>
+      <div class="mc-sub">Your own work vocabulary. Add terms you meet at the gemeente — they show up in every exercise, the review and the games.</div>
+    </button>
+  </div>`;
+}
+
+function renderLessons(){
+  return`${hdrStd()}
+  <div class="scroll">
+    <button class="back-link" onclick="go('home')">← Home</button>
+    <h2 class="h2">Learning journey</h2>
+    <p class="lead">Each lesson: learn 15 phrases with audio, then choose & listen, build sentences and type them.</p>
+    ${LESSONS.map(L=>{
+      const stars=P.lessonStars[L.num]||0;
+      const unlocked=L.num===1||(P.lessonStars[L.num-1]||0)>0;
+      const diffs=L.cards.reduce((a,c)=>{a[c.difficulty]=(a[c.difficulty]||0)+1;return a},{});
+      const diffLabel=Object.entries(diffs).map(([d,n])=>`${n} ${d}`).join(" · ");
+      return`<div class="lesson-row ${unlocked?"":"locked"}" ${unlocked?`onclick="startLesson(${L.num})"`:""}>
+        <div class="lesson-num ${stars>0?"done":""}">${unlocked?L.num:"🔒"}</div>
+        <div class="lesson-info">
+          <div class="lesson-title">Les ${L.num} · ${L.title}</div>
+          <div class="lesson-meta">${L.cards.length} phrases · ${diffLabel}</div>
+        </div>
+        <div class="lesson-stars" style="color:${stars?"#EF9F27":"#d4d0f0"}">${starStr(stars)}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+
+function renderSetup(){
+  const count=practicePool().length;
+  const modes=[["mixed","🔀 Mixed"],["flashcard","🃏 Flashcard"],["multiplechoice","☑️ Choice"],["fillin","✏️ Type"],["listen","🎧 Listen"],["dictation","✍️ Dictation"],["build","🧩 Build"],["speak","🎤 Speak"]];
+  const off=m=>((m==="listen"||m==="dictation")&&!TTS.ok)||(m==="speak"&&!ASR.ok);
+  if(off(S.pMode))S.pMode="mixed";
+  const dirMatters=!["listen","dictation","build"].includes(S.pMode);
+  return`${hdrStd()}
+  <div class="scroll">
+    <button class="back-link" onclick="go('home')">← Home</button>
+    <h2 class="h2" style="margin-bottom:14px">Free practice</h2>
+
+    <div class="section-label">Decks</div>
+    ${Object.entries(DECKS).map(([k,d])=>{
+      const n=allCards().filter(c=>c.deck===k).length;
+      return`<div class="deck-card ${S.decks.includes(k)?"active":""}" onclick="toggleDeck('${k}')">
+        <div><div class="deck-name">${d.emoji} ${d.name}</div><div class="deck-count">${n} card${n===1?"":"s"}</div></div>
+        <div class="check ${S.decks.includes(k)?"on":""}">${S.decks.includes(k)?"✓":""}</div>
+      </div>`;}).join("")}
+
+    <div class="section-label">Source</div>
+    <div class="option-row">
+      <button class="opt-btn ${S.source==="all"?"active":""}" onclick="S.source='all';render()">All cards</button>
+      <button class="opt-btn ${S.source==="learning"?"active":""}" onclick="S.source='learning';render()">🔄 Still learning (${P.learning.size})</button>
+    </div>
+
+    <div class="section-label">Exercise</div>
+    <div class="option-row modes">
+      ${modes.map(([m,l])=>`<button class="opt-btn ${S.pMode===m?"active":""}" ${off(m)?"disabled":""} onclick="S.pMode='${m}';render()">${l}</button>`).join("")}
+    </div>
+    <div class="mode-help">${MODE_HELP[S.pMode]}${!ASR.ok?" <br>🎤 Speak needs Chrome (laptop/Android) or Safari.":""}</div>
+
+    <div class="section-label">Direction</div>
+    <div class="option-row">
+      <button class="opt-btn ${S.direction==="nl"?"active":""}" ${dirMatters?"":"disabled"} onclick="S.direction='nl';render()">🇳🇱 → 🇬🇧</button>
+      <button class="opt-btn ${S.direction==="en"?"active":""}" ${dirMatters?"":"disabled"} onclick="S.direction='en';render()">🇬🇧 → 🇳🇱</button>
+    </div>
+    ${dirMatters?"":`<div class="mode-help">This exercise is always in Dutch.</div>`}
+
+    <div class="section-label">Difficulty</div>
+    <div class="option-row">
+      ${["all","easy","medium","hard"].map(d=>`<button class="opt-btn ${S.filter===d?"active":""}" onclick="S.filter='${d}';render()">${d==="all"?"All":d[0].toUpperCase()+d.slice(1)}</button>`).join("")}
+    </div>
+    <div style="height:18px"></div>
+    <button class="btn-primary" onclick="startPractice()" ${count===0?"disabled":""}>Start practice (${count} cards) →</button>
+  </div>`;
+}
+
+function flashBody(c){
+  const nl=S.direction==="nl";
+  if(!S.flipped)return`<div style="margin-top:14px"><button class="btn" style="width:100%" onclick="flip()">Reveal ${nl?"English":"Nederlands"} →</button></div>
+    <div style="text-align:right;margin-top:6px"><button class="btn-ghost" onclick="advance()">Skip →</button></div>
+    <div class="kbd-hint"><kbd>Space</kbd>/<kbd>Enter</kbd> to flip${nl&&TTS.ok?" · <kbd>R</kbd> replay":""}</div>`;
+  return`<hr class="card-divider"><div class="card-lang">${nl?"English":"Nederlands"}</div>
+    <div class="phrase-row"><div style="font-size:16px;color:#444;line-height:1.5;margin-right:4px">${esc(nl?c.english:c.dutch)}</div>${nl?"":sayPair(c.dutch)}</div>
+    <div class="fc-actions">
+      <button class="btn-learning" onclick="answerFlash(false)">Still learning</button>
+      <button class="btn-known" onclick="answerFlash(true)">Got it ✓</button>
+    </div>
+    <div class="kbd-hint"><kbd>Enter</kbd>/<kbd>Space</kbd> = Got it ✓</div>`;
+}
+function requeueNote(){
+  const c=S.queue[S.idx];
+  return S.playType==="review"&&S.feedback&&S.feedback!=="correct"&&S.queue.indexOf(c,S.idx+1)>-1?`<div class="requeue">↻ This one comes back at the end of the review.</div>`:"";
+}
+function nextBtn(){return`<button class="btn-primary" style="margin-top:10px" onclick="advance()">Next →</button><div class="kbd-hint"><kbd>Enter</kbd>/<kbd>Space</kbd> for next</div>`;}
+function mcBody(c,listen){
+  const opts=S.mcOptions.map((opt,i)=>{
+    let cls="mc-opt";
+    if(S.feedback){if(opt===S.mcAnswer)cls+=" correct";else if(S.feedback==="wrong_"+i)cls+=" wrong-sel";}
+    return`<button class="${cls}" ${S.feedback?"disabled":""} onclick="doCheckMC(${i})"><span class="mc-key">${i+1}</span><span>${esc(opt)}</span></button>`;
+  }).join("");
+  let after="";
+  if(S.feedback){
+    if(!listen&&S.direction==="en")after+=`<div class="reveal-nl">${sayPair(c.dutch)}<span>${esc(c.dutch)}</span></div>`;
+    after+=requeueNote()+nextBtn();
+  }else after=`<div class="kbd-hint"><kbd>1</kbd>–<kbd>4</kbd> to answer${listen?" · <kbd>R</kbd> replay":""}</div>`;
+  return`<div style="margin-top:14px">${opts}${after}</div>`;
+}
+function fillBody(c){
+  const nl=S.direction==="nl",ans=nl?c.english:c.dutch,say=nl?"":" "+sayBtn(c.dutch);
+  let fb="";
+  if(S.feedback==="correct"&&S.feedbackKind==="exact")fb=`<div class="feedback-correct">✓ Perfect!${say}</div>`;
+  else if(S.feedback==="correct")fb=`<div class="feedback-close">✓ Close enough! Exact: <b>${esc(ans)}</b>${say}</div>`;
+  else if(S.feedback==="wrong")fb=`<div class="feedback-wrong">✗ Answer: <b>${esc(ans)}</b>${say}</div>`;
+  return`<div style="margin-top:14px">
+    <div class="hint-line">Type in ${nl?"English":"Nederlands"} (small typos are OK):</div>
+    <input class="fill-input ${S.feedback==="correct"?"correct":S.feedback==="wrong"?"wrong":""}" id="fi"
+      value="${esc(S.input)}" placeholder="Your translation..." ${S.feedback?"disabled":""}
+      oninput="S.input=this.value;syncCheck()" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+    ${fb}${requeueNote()}
+    <div style="margin-top:10px">${!S.feedback?`<button class="btn-primary" id="chk" onclick="doCheckFill()" ${!S.input.trim()?"disabled":""}>Check</button>`:nextBtn()}</div>
+  </div>`;
+}
+function dictBody(c){
+  let fb="";
+  if(S.feedback){
+    const head=S.feedback==="correct"
+      ?(S.feedbackKind==="exact"?`<div class="feedback-correct">✓ Perfect — goed gehoord!</div>`:`<div class="feedback-close">✓ Almost — check the red word${S.dict&&S.dict.hit.filter(x=>!x).length>1?"s":""}</div>`)
+      :`<div class="feedback-wrong">✗ Not quite — red words were missed or misspelled</div>`;
+    fb=`${head}<div class="words" style="margin-top:10px">${colorTokens(S.dict)}</div>
+      <div class="said">You typed: “${esc(S.input)}”</div>
+      <div class="said">Meaning: <b>${esc(c.english)}</b></div>`;
+  }
+  return`<div style="margin-top:6px">
+    <input class="fill-input ${S.feedback==="correct"?"correct":S.feedback==="wrong"?"wrong":""}" id="fi" lang="nl"
+      value="${esc(S.input)}" placeholder="Typ wat je hoort…" ${S.feedback?"disabled":""}
+      oninput="S.input=this.value;syncCheck()" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+    ${fb}${requeueNote()}
+    <div style="margin-top:10px">${!S.feedback?`<button class="btn-primary" id="chk" onclick="doCheckDictation()" ${!S.input.trim()?"disabled":""}>Check</button><div class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>Space</kbd> replay</div>`:nextBtn()}</div>
+  </div>`;
+}
+function buildTop(c){
+  if(!S.b.ex)return`<div class="card-lang">🧩 Zinsbouw — build the Dutch</div><div class="build-prompt">${esc(c.english)}</div>`;
+  return`<div class="card-lang">🧩 Zinsbouw — build the example sentence</div><div class="build-prompt">with <span style="color:#534AB7">${esc(c.dutch)}</span></div><div class="muted" style="margin-top:2px">${esc(c.english)}</div>`;
+}
+function buildBody(){
+  const B=S.b;
+  const placed=B.answer.map((wi,pos)=>`<button class="tile${B.res?(B.res[pos]?" ok":" bad"):""}" ${S.feedback?"disabled":""} onclick="buildRemove(${pos})">${esc(B.words[wi])}</button>`).join("");
+  if(S.feedback){
+    return`<div class="answer-line tiles">${placed}</div>
+      ${S.feedback==="correct"?`<div class="feedback-correct">✓ Goed zo — perfect word order!</div>`:`<div class="feedback-wrong">✗ Not quite. The right order:</div>`}
+      <div class="reveal-nl">${sayPair(B.text)}<span>${esc(B.text)}</span></div>
+      ${requeueNote()}${nextBtn()}`;
+  }
+  const bank=B.order.filter(wi=>!B.answer.includes(wi)).map(wi=>`<button class="tile" onclick="buildTap(${wi})">${esc(B.words[wi])}</button>`).join("");
+  return`<div class="answer-line tiles">${placed||`<span class="placeholder">Tap the words below in the right order…</span>`}</div>
+    <div class="tiles">${bank}</div>
+    <div class="build-actions">
+      ${TTS.ok?`<button class="btn-sm" onclick="buildHint()">🔊 ${S.hintUsed?"Hear it again":"Hint: hear it"}</button>`:""}
+      <button class="btn-sm" onclick="buildClear()" ${B.answer.length?"":"disabled"}>↺ Start over</button>
+    </div>
+    <button class="btn-primary" style="margin-top:12px" onclick="doCheckBuild()" ${buildComplete()?"":"disabled"}>Check</button>
+    <div class="kbd-hint">Tap a placed word to send it back · <kbd>Backspace</kbd> undo · <kbd>Enter</kbd> check</div>`;
+}
+function speakTop(c){
+  if(S.direction==="nl")return`<div class="card-lang">🎤 Spreken — listen, then say it</div><div class="phrase-row"><span class="card-phrase" onclick="toggleCtx()">${esc(c.dutch)}</span>${sayPair(c.dutch)}</div>`;
+  return`<div class="card-lang">🎤 Spreken — say it in Dutch</div><div class="phrase-row"><span class="card-phrase">${esc(c.english)}</span></div>`;
+}
+function speakBody(c){
+  if(!ASR.ok)return`<div class="warn">Speech recognition isn't supported in this browser. Try Chrome on your laptop or Android phone.</div>${nextBtn()}`;
+  const sp=S.spk;let html="";
+  if(sp.result){
+    const r=sp.result,pct=Math.round(r.score*100);
+    const v=r.score>=0.85?["feedback-correct","Uitstekend! 🎉"]:r.score>=0.6?["feedback-close","Bijna! Almost there."]:["feedback-wrong","Nog een keer? Have another go."];
+    html+=`<div class="${v[0]}" style="display:flex;justify-content:space-between"><span>${v[1]}</span><b>${pct}%</b></div>
+      <div class="phrase-row" style="margin-top:10px"><div class="words" style="margin-right:6px">${colorTokens(r)}</div>${S.direction==="en"?sayPair(c.dutch):""}</div>
+      <div class="said">I heard: “${esc(r.said)}”</div>`;
+  }
+  if(sp.error)html+=`<div class="warn">${esc(asrMsg(sp.error))}</div>`;
+  html+=`<div class="mic-wrap">
+      <button class="mic-btn${sp.listening?" listening":""}" onclick="startListening()" aria-label="${sp.listening?"Stop":"Speak"}">${sp.listening?"⏹":"🎤"}</button>
+      <div class="mic-hint">${sp.listening?"Listening… speak now, tap to finish":sp.attempts?"Tap to try again":"Tap the mic and say it in Dutch"}</div>
+      <div class="interim" id="spk-interim">${sp.listening?esc(sp.interim):""}</div>
+    </div>
+    ${sp.attempts?`<button class="btn-primary" onclick="spkNext()">Next →</button>`:`<div style="text-align:right"><button class="btn-ghost" onclick="spkNext()">Skip →</button></div>`}`;
+  return html;
+}
+
+function renderPlay(){
+  const c=S.queue[S.idx];
+  if(!c){S.screen="home";return renderHome();}
+  const mode=S.cardMode,nl=S.direction==="nl",answered=!!S.feedback;
+  const pct=Math.round(S.idx/S.queue.length*100);
+  /* hide context (it contains the Dutch) until it can't give the answer away */
+  const ctxOK=(mode==="flashcard"||mode==="multiplechoice"||mode==="fillin")||answered||(mode==="speak"&&(nl||S.spk.attempts>0));
+  const ctxBtn=ctxOK?`<button class="ctx-btn" onclick="toggleCtx()">${S.showContext?"▲ Hide context":"▼ Context & examples"}</button>`:"";
+  const ctxHtml=ctxOK&&S.showContext?contextBox(c):"";
+  let top,body;
+  if(mode==="listen"||mode==="dictation"){
+    top=`<div class="card-lang">${mode==="listen"?"🎧 Luisteren — what does this mean?":"✍️ Dictee — type what you hear"}</div>${bigPlay(c.dutch)}
+      ${answered?`<div class="reveal-nl">${sayPair(c.dutch)}<span>${esc(c.dutch)}</span></div>`:""}`;
+    body=mode==="listen"?mcBody(c,true):dictBody(c);
+  }else if(mode==="build"){top=buildTop(c);body=buildBody();}
+  else if(mode==="speak"){top=speakTop(c);body=speakBody(c);}
+  else{
+    top=`<div class="card-lang">${nl?"Nederlands":"English"}</div>
+      <div class="phrase-row"><span class="card-phrase" onclick="toggleCtx()">${esc(nl?c.dutch:c.english)}</span>${nl?sayPair(c.dutch):""}</div>`;
+    body=mode==="flashcard"?flashBody(c):mode==="fillin"?fillBody(c):mcBody(c,false);
+  }
+  const stageChip=S.playType==="lesson"
+    ?`<span class="stage-chip">Les ${S.lesson.num} · Stap ${S.stage+1}/${S.stages.length} — ${S.stages[S.stage].label}</span>`
+    :`<span class="stage-chip">${esc(S.playType==="review"?"🔁 Review":(S.sessionLabel||"🎯 Practice"))}</span>`;
+  return`${hdr(`${S.streak>=2?`<span class="streak">🔥 ${S.streak}</span>`:""}<span class="btn-sm">${S.idx+1}/${S.queue.length}</span><button class="btn-sm" onclick="flipDirection()" title="Switch direction" aria-label="Switch direction">⇄</button>${audioToggle()}<button class="btn-sm" onclick="exitPlay()" aria-label="Close">✕</button>`)}
+  <div class="scroll">
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="top-bar">
+      ${stageChip}
+      <span><span class="tag tag-mode">${MODE_INFO[mode]}</span> <span class="tag tag-${c.difficulty}">${c.difficulty}</span> <span class="tag tag-deck">${(DECKS[c.deck]||DECKS.mine).emoji}</span></span>
+    </div>
+    <div class="card-box">${top}${ctxBtn}${ctxHtml}${body}</div>
+  </div>`;
+}
+
+function renderLessonSummary(){
+  const acc=S.total?Math.round(S.correct/S.total*100):100;
+  return`${hdrStd()}
+  <div class="scroll"><div class="summary">
+    <div class="summary-emoji">${S._stars===3?"🏆":S._stars===2?"🎉":"💪"}</div>
+    <h2>Les ${S.lesson.num} voltooid!</h2>
+    <div style="font-size:28px;color:#EF9F27;letter-spacing:4px;margin-bottom:8px">${starStr(S._stars)}</div>
+    <p>${acc}% correct · +${S.xpEarned} XP</p>
+    <div class="summary-grid">
+      <div class="summary-stat"><div class="n">${S.correct}/${S.total}</div><div class="l">Answers</div></div>
+      <div class="summary-stat"><div class="n">+${S.xpEarned}</div><div class="l">XP earned</div></div>
+      <div class="summary-stat"><div class="n">${P.streakDays}</div><div class="l">Day streak</div></div>
+    </div>
+    ${S._stars<3?`<p style="font-size:13px">💡 Score 90%+ for 3 stars. Replay anytime!</p>`:""}
+    <div class="summary-btns">
+      <button class="btn" style="flex:1" onclick="startLesson(${S.lesson.num})">Replay</button>
+      ${S.lesson.num<10?`<button class="btn-primary" style="flex:1" onclick="startLesson(${S.lesson.num+1})">Next lesson →</button>`:`<button class="btn-primary" style="flex:1" onclick="go('lessons')">All lessons</button>`}
+    </div>
+    <div style="margin-top:10px"><button class="btn-ghost" onclick="go('lessons')">Back to overview</button></div>
+  </div></div>`;
+}
+
+function renderPracticeSummary(){
+  const acc=S.total?Math.round(S.correct/S.total*100):null;
+  const rev=S.playType==="review",due=dueCards().length;
+  const done=new Set(S.queue.map(c=>c.id)).size;
+  return`${hdrStd()}
+  <div class="scroll"><div class="summary">
+    <div class="summary-emoji">${rev?"✅":"🎉"}</div>
+    <h2>${rev?"Review done!":"Practice complete!"}</h2>
+    <p>${acc!==null?acc+"% correct · ":""}+${S.xpEarned} XP</p>
+    <div class="summary-grid">
+      <div class="summary-stat"><div class="n">${done}</div><div class="l">Cards done</div></div>
+      ${rev?`<div class="summary-stat"><div class="n">${due}</div><div class="l">Still due</div></div>`:`<div class="summary-stat"><div class="n">${P.known.size}</div><div class="l">Known</div></div>`}
+      <div class="summary-stat"><div class="n">${todayXp()}</div><div class="l">XP today</div></div>
+    </div>
+    <div class="summary-btns">
+      ${rev
+        ?`<button class="btn" style="flex:1" onclick="go('home')">Home</button>${due?`<button class="btn-primary" style="flex:1" onclick="startReview()">Review more</button>`:`<button class="btn-primary" style="flex:1" onclick="startMatch()">🔗 Koppelen</button>`}`
+        :`<button class="btn" style="flex:1" onclick="go('practiceSetup')">Free practice</button><button class="btn-primary" style="flex:1" onclick="again()">Again</button>`}
+    </div>
+    ${rev?"":`<div style="margin-top:10px"><button class="btn-ghost" onclick="go('home')">Home</button></div>`}
+  </div></div>`;
+}
+
+function renderMatch(){
+  const M=S.match;
+  const tile=(side,id)=>{
+    const c=cardById(id);if(!c)return"";
+    const done=M.done.has(id),sel=M.sel&&M.sel.side===side&&M.sel.id===id,bad=M.bad&&M.bad[side]===id;
+    return`<button class="m-tile${done?" done":""}${sel?" sel":""}${bad?" bad":""}" ${done?"disabled":""} onclick="matchTap('${side}',${id})">${esc(side==="L"?c.dutch:c.english)}</button>`;
+  };
+  return`${hdr(`<span class="btn-sm timer" id="mtime">⏱ ${fmtTime(matchElapsed())}</span><span class="btn-sm">✗ ${M.mistakes}</span>${audioToggle()}<button class="btn-sm" onclick="exitPlay()" aria-label="Close">✕</button>`)}
+  <div class="scroll">
+    <h2 class="h2">🔗 Koppelen</h2>
+    <p class="lead">Tap a Dutch phrase, then its meaning.${P.matchBest?` Your best: <b>${fmtTime(P.matchBest)}</b>`:""}</p>
+    <div class="match-grid">
+      <div class="m-col">${M.L.map(id=>tile("L",id)).join("")}</div>
+      <div class="m-col">${M.R.map(id=>tile("R",id)).join("")}</div>
+    </div>
+  </div>`;
+}
+function renderMatchSummary(){
+  const M=S.match;
+  if(!M){S.screen="home";return renderHome();}
+  return`${hdrStd()}
+  <div class="scroll"><div class="summary">
+    <div class="summary-emoji">${M.newBest?"🏆":M.mistakes===0?"🎯":"🔗"}</div>
+    <h2>${M.newBest?"New best time!":M.mistakes===0?"Foutloos — flawless!":"All pairs matched!"}</h2>
+    <p>+${M.xp} XP</p>
+    <div class="summary-grid">
+      <div class="summary-stat"><div class="n">${fmtTime(M.secs)}</div><div class="l">Time</div></div>
+      <div class="summary-stat"><div class="n">${M.mistakes}</div><div class="l">Mistakes</div></div>
+      <div class="summary-stat"><div class="n">${fmtTime(P.matchBest)}</div><div class="l">Best</div></div>
+    </div>
+    <div class="summary-btns">
+      <button class="btn" style="flex:1" onclick="exitPlay()">Home</button>
+      <button class="btn-primary" style="flex:1" onclick="startMatch()">Play again</button>
+    </div>
+  </div></div>`;
+}
+
+function catOptions(sel){
+  const list=MY_CATS.includes(sel)||!sel?MY_CATS:[...MY_CATS,sel];
+  return list.map(k=>`<option ${k===(sel||"Sociaal domein")?"selected":""}>${esc(k)}</option>`).join("");
+}
+function wordForm(c){
+  return`<div class="panel">
+    <div class="field"><label for="f-nl">Dutch word or phrase *</label><input class="fill-input" id="f-nl" lang="nl" value="${esc(c?c.dutch:"")}" placeholder="bijv. onrendabele top" autocomplete="off"/></div>
+    <div class="field"><label for="f-en">English meaning *</label><input class="fill-input" id="f-en" value="${esc(c?c.english:"")}" placeholder="e.g. unprofitable gap" autocomplete="off"/></div>
+    <div class="field"><label for="f-ex">Example sentence (Dutch)</label><textarea class="fill-input" id="f-ex" lang="nl" placeholder="Een voorbeeldzin… (used for listening and sentence building)">${esc(c&&c.examples[0]?c.examples[0]:"")}</textarea></div>
+    <div class="field"><label for="f-note">Note / context</label><textarea class="fill-input" id="f-note" placeholder="Where you saw it, nuance, related words…">${esc(c?c.context:"")}</textarea></div>
+    <div class="field"><label for="f-cat">Category</label><select class="fill-input" id="f-cat">${catOptions(c?c.cat:"")}</select></div>
+    <div class="option-row"><button class="opt-btn" onclick="S.editing=null;render()">Cancel</button><button class="btn-primary" style="flex:2;width:auto" onclick="saveWord()">${c?"Save changes":"Add word"}</button></div>
+  </div>`;
+}
+function bulkForm(){
+  return`<div class="panel">
+    <div class="field"><label for="f-bulk">One word per line: <b>Dutch = English</b> — optionally <b>| example sentence</b></label>
+      <textarea class="fill-input" id="f-bulk" lang="nl" rows="6" placeholder="woonlastenfonds = housing cost fund&#10;doelgroepenregister = target-group register | Zij staat in het doelgroepenregister."></textarea></div>
+    <div class="field"><label for="f-bcat">Category for these words</label><select class="fill-input" id="f-bcat">${catOptions("")}</select></div>
+    <div class="option-row"><button class="opt-btn" onclick="S.bulk=false;render()">Cancel</button><button class="btn-primary" style="flex:2;width:auto" onclick="saveBulk()">Add words</button></div>
+  </div>`;
+}
+function wordRow(c){
+  const r=P.srs[c.id],lv=r?Math.min(r.b,6):0;
+  return`<div class="word-item">
+    ${sayBtn(c.dutch)}
+    <div class="word-main">
+      <div class="word-nl">${esc(c.dutch)}</div>
+      <div class="word-en">${esc(c.english)}</div>
+      <div class="word-meta"><span class="tag tag-deck">${esc(c.cat)}</span>${r?`<span class="lvl" title="Review level ${lv}/6">${"●".repeat(lv)}${"○".repeat(6-lv)}</span>`:`<span class="lvl new">new</span>`}</div>
+    </div>
+    <button class="btn-sm" onclick="openWordForm(${c.id})" aria-label="Edit">✎</button>
+    <button class="btn-sm${S.confirmDel===c.id?" danger":""}" onclick="delWord(${c.id})" aria-label="Delete">${S.confirmDel===c.id?"Delete?":"🗑"}</button>
+  </div>`;
+}
+function renderMyWords(){
+  const cats=["Alle",...[...new Set(P.mine.map(c=>c.cat))].sort()];
+  if(!cats.includes(S.myFilter))S.myFilter="Alle";
+  S._cats=cats;
+  const list=P.mine.filter(c=>S.myFilter==="Alle"||c.cat===S.myFilter).slice().reverse();
+  return`${hdrStd()}
+  <div class="scroll">
+    <button class="back-link" onclick="go('home')">← Home</button>
+    <div class="row-between"><h2 class="h2">📝 My words</h2><span class="muted">${P.mine.length} word${P.mine.length===1?"":"s"}</span></div>
+    <p class="lead">Terms you meet at work. They join every exercise, the daily review and the games — with audio. Tip: add an example sentence to unlock sentence building.</p>
+    <div class="option-row" style="margin-bottom:12px">
+      <button class="opt-btn${S.editing==="new"?" active":""}" onclick="openWordForm('new')">＋ Add word</button>
+      <button class="opt-btn${S.bulk?" active":""}" onclick="toggleBulk()">📋 Paste a list</button>
+      <button class="opt-btn" ${P.mine.length?"":"disabled"} onclick="practiseMine()">▶ Practise</button>
+    </div>
+    ${S.editing==="new"?wordForm(null):""}
+    ${S.bulk?bulkForm():""}
+    ${P.mine.length?`<div class="chips">${cats.map((k,i)=>`<button class="chip${S.myFilter===k?" active":""}" onclick="setMyFilter(${i})">${esc(k)}</button>`).join("")}</div>`:""}
+    ${list.length?list.map(c=>S.editing===c.id?wordForm(c):wordRow(c)).join(""):`<div class="empty">No words yet — add the first term you came across today.</div>`}
+  </div>`;
+}
+
+function renderSettings(){
+  if(TTS.ok)loadVoices();
+  const v=currentVoice();
+  const opt=(k,val,label)=>`<button class="opt-btn${P.audio[k]===val?" active":""}" onclick="setAudio('${k}',${JSON.stringify(val)})">${label}</button>`;
+  return`${hdrStd()}
+  <div class="scroll">
+    <button class="back-link" onclick="go('home')">← Home</button>
+    <h2 class="h2">Settings</h2>
+
+    <div class="section-label">🔊 Listening</div>
+    ${!TTS.ok?`<div class="warn">This browser can't read text aloud. Try Chrome, Edge or Safari.</div>`:`
+    <div class="panel">
+      <div class="set-row"><span>Auto-play Dutch</span><div class="option-row">${opt("auto",true,"On")}${opt("auto",false,"Off")}</div></div>
+      <div class="set-row"><span>Speed</span><div class="option-row">${opt("rate",0.95,"Normal")}${opt("rate",0.8,"Slower")}</div></div>
+      <div class="field"><label for="voice">Dutch voice</label>
+        ${TTS.voices.length?`<select class="fill-input" id="voice" onchange="setVoice(this.value)">${TTS.voices.map(x=>`<option value="${esc(voiceId(x))}" ${v&&voiceId(x)===voiceId(v)?"selected":""}>${esc(x.name)} (${esc(String(x.lang).replace("_","-"))})</option>`).join("")}</select>`
+        :`<div class="warn">${TTS.loaded?"No Dutch voice found on this device, so sentences may sound English. Install a Dutch (Nederlands) voice in your device's text-to-speech settings, or open the app in Microsoft Edge, which has natural Dutch voices built in.":"Loading voices…"}</div>`}
+      </div>
+      <button class="btn" onclick="testVoice()">▶ Test voice</button>
+      <div class="note">Tip: voices named "Natural", "Online" or "Google" usually sound the most human (they need internet).</div>
+    </div>`}
+
+    <div class="section-label">🎤 Speaking</div>
+    <div class="panel">${ASR.ok
+      ?`<div class="ok-line">✓ Speech recognition is available here.</div><div class="note">Your browser's speech service turns what you say into text — in Chrome that runs on Google's servers. It works best in Chrome on your laptop or Android phone.</div>`
+      :`<div class="warn" style="margin:0">Speech recognition isn't supported in this browser. Use Chrome (laptop or Android) or Safari for the speaking exercises.</div>`}</div>
+
+    <div class="section-label">🎯 Daily goal</div>
+    <div class="option-row">${[20,50,100,150].map(g=>`<button class="opt-btn${P.goal===g?" active":""}" onclick="setGoal(${g})">${g} XP</button>`).join("")}</div>
+
+    <div class="section-label">💾 Backup & sync</div>
+    <div class="panel">
+      <div class="note" style="margin:0 0 10px">Progress and your words are saved in this browser only. Export a backup here, then import it on your phone or laptop. Importing merges — nothing gets overwritten.</div>
+      <div class="option-row">
+        <button class="opt-btn" onclick="exportData()">⬇️ Export backup</button>
+        <button class="opt-btn" onclick="document.getElementById('imp').click()">⬆️ Import backup</button>
+      </div>
+      <input type="file" id="imp" accept="application/json,.json" style="display:none" onchange="importData(this.files[0]);this.value=''"/>
+    </div>
+  </div>`;
+}
+
+let lastScreen=null;
 function render(){
   const app=document.getElementById("app");
-
-  /* HOME */
-  if(S.screen==="home"){
-    app.innerHTML=`
-    <div class="hdr">
-      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
-      <div class="hdr-right">
-        ${P.streakDays>1?`<span class="streak">🔥 ${P.streakDays}d</span>`:""}
-        <span class="xp">⭐ ${P.xp} XP</span>
-      </div>
-    </div>
-    <div class="scroll">
-      ${S.showInstall?`<div class="install-banner"><p><strong>📱 Tip:</strong> Chrome menu (⋮) → "Add to Home Screen" to install as an app.</p><button class="install-close" onclick="S.showInstall=false;store.set('daw_install_seen','1');render()">×</button></div>`:""}
-      <div class="home-hero"><h1>Dutch at Work</h1><p>${CARDS.length} phrases · 10 lessons · Gemeente Dutch</p></div>
-      <div class="stats-bar">
-        <div class="stat-pill"><span class="big">${P.known.size}</span>known</div>
-        <div class="stat-pill"><span class="big">${P.learning.size}</span>learning</div>
-        <div class="stat-pill"><span class="big">${Object.keys(P.lessonStars).length}/10</span>lessons</div>
-        <div class="stat-pill"><span class="big">${P.xp}</span>XP</div>
-      </div>
-      <button class="mode-card" onclick="S.screen='lessons';render()">
-        <div class="mc-title">📚 Learning journey</div>
-        <div class="mc-sub">10 step-by-step lessons from easy to advanced. Learn → Choose → Type. Earn stars and unlock the next level.</div>
-        <div class="progress-wrap" style="margin:10px 0 0"><div class="progress-fill" style="width:${lessonProgressPct()}%"></div></div>
-      </button>
-      <button class="mode-card" onclick="S.screen='practiceSetup';render()">
-        <div class="mc-title">🎯 Free practice</div>
-        <div class="mc-sub">Pick your decks, difficulty, mode and direction. Practice everything — or review only the phrases you're still learning.</div>
-      </button>
-    </div>`;
-    return;
+  SAY=[];
+  let html;
+  switch(S.screen){
+    case"lessons":html=renderLessons();break;
+    case"practiceSetup":html=renderSetup();break;
+    case"play":html=renderPlay();break;
+    case"lessonSummary":html=renderLessonSummary();break;
+    case"practiceSummary":html=renderPracticeSummary();break;
+    case"match":html=S.match?renderMatch():(S.screen="home",renderHome());break;
+    case"matchSummary":html=renderMatchSummary();break;
+    case"mywords":html=renderMyWords();break;
+    case"settings":html=renderSettings();break;
+    default:S.screen="home";html=renderHome();
   }
-
-  /* LESSON LIST */
-  if(S.screen==="lessons"){
-    app.innerHTML=`
-    <div class="hdr">
-      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
-      <div class="hdr-right"><span class="xp">⭐ ${P.xp} XP</span></div>
-    </div>
-    <div class="scroll">
-      <button class="back-link" onclick="S.screen='home';render()">← Home</button>
-      <h2 style="font-size:20px;font-weight:700;margin-bottom:4px">Learning journey</h2>
-      <p style="font-size:13px;color:#666;margin-bottom:16px">Each lesson: learn 15 phrases, then test yourself with multiple choice and typing.</p>
-      ${LESSONS.map(L=>{
-        const stars=P.lessonStars[L.num]||0;
-        const unlocked=L.num===1||(P.lessonStars[L.num-1]||0)>0;
-        const diffs=L.cards.reduce((a,c)=>{a[c.difficulty]=(a[c.difficulty]||0)+1;return a},{});
-        const diffLabel=Object.entries(diffs).map(([d,n])=>`${n} ${d}`).join(" · ");
-        return`<div class="lesson-row ${unlocked?"":"locked"}" ${unlocked?`onclick="startLesson(${L.num})"`:""}>
-          <div class="lesson-num ${stars>0?"done":""}">${unlocked?L.num:"🔒"}</div>
-          <div class="lesson-info">
-            <div class="lesson-title">Les ${L.num} · ${L.title}</div>
-            <div class="lesson-meta">${L.cards.length} phrases · ${diffLabel}</div>
-          </div>
-          <div class="lesson-stars" style="color:${stars?"#EF9F27":"#d4d0f0"}">${starStr(stars)}</div>
-        </div>`;
-      }).join("")}
-    </div>`;
-    return;
-  }
-
-  /* PRACTICE SETUP */
-  if(S.screen==="practiceSetup"){
-    const count=(()=>{let p=CARDS.filter(c=>S.decks.includes(c.deck));if(S.filter!=="all")p=p.filter(c=>c.difficulty===S.filter);if(S.source==="learning")p=p.filter(c=>P.learning.has(c.id));return p.length;})();
-    app.innerHTML=`
-    <div class="hdr">
-      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
-      <div class="hdr-right"><span class="xp">⭐ ${P.xp} XP</span></div>
-    </div>
-    <div class="scroll">
-      <button class="back-link" onclick="S.screen='home';render()">← Home</button>
-      <h2 style="font-size:20px;font-weight:700;margin-bottom:14px">Free practice</h2>
-
-      <div class="section-label">Decks</div>
-      ${Object.entries(DECKS).map(([k,d])=>`
-        <div class="deck-card ${S.decks.includes(k)?"active":""}" onclick="toggleDeck('${k}')">
-          <div><div class="deck-name">${d.emoji} ${d.name}</div><div class="deck-count">${CARDS.filter(c=>c.deck===k).length} cards</div></div>
-          <div class="check ${S.decks.includes(k)?"on":""}">${S.decks.includes(k)?"✓":""}</div>
-        </div>`).join("")}
-
-      <div class="section-label">Source</div>
-      <div class="option-row">
-        <button class="opt-btn ${S.source==="all"?"active":""}" onclick="S.source='all';render()">All cards</button>
-        <button class="opt-btn ${S.source==="learning"?"active":""}" onclick="S.source='learning';render()">🔄 Still learning (${P.learning.size})</button>
-      </div>
-
-      <div class="section-label">Mode</div>
-      <div class="option-row">
-        ${[["mixed","🔀 Mixed"],["flashcard","🃏 Flashcard"],["fillin","✏️ Type"],["multiplechoice","☑️ Choice"]].map(([m,l])=>`<button class="opt-btn ${S.pMode===m?"active":""}" onclick="S.pMode='${m}';render()">${l}</button>`).join("")}
-      </div>
-
-      <div class="section-label">Direction</div>
-      <div class="option-row">
-        <button class="opt-btn ${S.direction==="nl"?"active":""}" onclick="S.direction='nl';render()">🇳🇱 → 🇬🇧</button>
-        <button class="opt-btn ${S.direction==="en"?"active":""}" onclick="S.direction='en';render()">🇬🇧 → 🇳🇱</button>
-      </div>
-
-      <div class="section-label">Difficulty</div>
-      <div class="option-row">
-        ${["all","easy","medium","hard"].map(d=>`<button class="opt-btn ${S.filter===d?"active":""}" onclick="S.filter='${d}';render()">${d==="all"?"All":d[0].toUpperCase()+d.slice(1)}</button>`).join("")}
-      </div>
-      <div style="height:18px"></div>
-      <button class="btn-primary" onclick="startPractice()" ${count===0?"disabled":""}>Start practice (${count} cards) →</button>
-    </div>`;
-    return;
-  }
-
-  /* PLAY */
+  app.innerHTML=html;
+  if(S.screen!==lastScreen){lastScreen=S.screen;try{window.scrollTo(0,0);}catch(e){}}
+  markPlaying();
+  syncMatchTimer();
   if(S.screen==="play"){
-    const c=S.queue[S.idx];if(!c){S.screen="home";render();return;}
-    const mode=currentMode();
-    const primary=S.direction==="nl"?c.dutch:c.english;
-    const secondary=S.direction==="nl"?c.english:c.dutch;
-    const primaryLabel=S.direction==="nl"?"Nederlands":"English";
-    const secondaryLabel=S.direction==="nl"?"English":"Nederlands";
-    const pct=Math.round(S.idx/S.queue.length*100);
-    const ctxHtml=S.showContext?`<div class="context-box"><p>${c.context}</p>${c.examples.map(e=>`<div class="example">${e}</div>`).join("")}</div>`:"";
-
-    let body="";
-    if(mode==="flashcard"){
-      if(!S.flipped){
-        body=`<div style="margin-top:14px"><button class="btn" style="width:100%" onclick="S.flipped=true;render()">Reveal ${secondaryLabel} →</button></div>
-        <div style="text-align:right;margin-top:6px"><button class="btn-ghost" onclick="advance()">Skip →</button></div>
-        <div class="kbd-hint"><kbd>Space</kbd>/<kbd>Enter</kbd> to flip</div>`;
-      }else{
-        body=`<hr class="card-divider"><div class="card-lang">${secondaryLabel}</div>
-        <div style="font-size:16px;color:#444;line-height:1.5">${secondary}</div>
-        <div class="fc-actions">
-          <button class="btn-learning" onclick="answerFlash(false)">Still learning</button>
-          <button class="btn-known" onclick="answerFlash(true)">Got it ✓</button>
-        </div>
-        <div class="kbd-hint"><kbd>Enter</kbd>/<kbd>Space</kbd> = Got it ✓</div>`;
-      }
-    }else if(mode==="fillin"){
-      let fb="";
-      if(S.feedback==="correct"&&S.feedbackKind==="exact")fb=`<div class="feedback-correct">✓ Perfect!</div>`;
-      else if(S.feedback==="correct")fb=`<div class="feedback-close">✓ Close enough! Exact: <b>${secondary}</b></div>`;
-      else if(S.feedback==="wrong")fb=`<div class="feedback-wrong">✗ Answer: <b>${secondary}</b></div>`;
-      body=`<div style="margin-top:14px">
-        <div style="font-size:12px;color:#888;margin-bottom:6px">Type in ${secondaryLabel} (small typos are OK):</div>
-        <input class="fill-input ${S.feedback==="correct"?"correct":S.feedback==="wrong"?"wrong":""}" id="fi"
-          value="${esc(S.input)}" placeholder="Your translation..." ${S.feedback?"disabled":""}
-          oninput="S.input=this.value" autocomplete="off" autocapitalize="off"/>
-        ${fb}
-        <div style="margin-top:10px">${!S.feedback
-          ?`<button class="btn-primary" onclick="doCheckFill()" ${!S.input.trim()?"disabled":""}>Check</button>`
-          :`<button class="btn-primary" onclick="advance()">Next →</button><div class="kbd-hint"><kbd>Enter</kbd>/<kbd>Space</kbd> for next</div>`}</div>
-      </div>`;
-    }else{
-      const opts=S.mcOptions.map((opt,i)=>{
-        const ans=secondary;let cls="mc-opt";
-        if(S.feedback){if(opt===ans)cls+=" correct";else if(S.feedback==="wrong_"+i)cls+=" wrong-sel";}
-        return`<button class="${cls}" ${S.feedback?"disabled":""} onclick="doCheckMC(${i})">${esc(opt)}</button>`;
-      }).join("");
-      body=`<div style="margin-top:14px">${opts}
-        ${S.feedback?`<button class="btn-primary" style="margin-top:6px" onclick="advance()">Next →</button><div class="kbd-hint"><kbd>Enter</kbd>/<kbd>Space</kbd> for next</div>`:""}</div>`;
-    }
-
-    const stageChip=S.playType==="lesson"
-      ?`<span class="stage-chip">Les ${S.lesson.num} · Stap ${S.stage+1}/3 — ${S.stages[S.stage].label}</span>`
-      :`<span class="stage-chip">🎯 Practice</span>`;
-
-    app.innerHTML=`
-    <div class="hdr">
-      <div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div>
-      <div class="hdr-right">
-        ${S.streak>=2?`<span class="streak">🔥 ${S.streak}</span>`:""}
-        <span class="btn-sm">${S.idx+1}/${S.queue.length}</span>
-        <button class="btn-sm" onclick="S.direction=S.direction==='nl'?'en':'nl';resetCardState();render()">⇄</button>
-        <button class="btn-sm" onclick="S.screen='home';render()">✕</button>
-      </div>
-    </div>
-    <div class="scroll">
-      <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <div class="top-bar">
-        ${stageChip}
-        <span><span class="tag tag-${c.difficulty}">${c.difficulty}</span> <span class="tag tag-deck">${DECKS[c.deck].emoji}</span></span>
-      </div>
-      <div class="card-box">
-        <div class="card-lang">${primaryLabel}</div>
-        <span class="card-phrase" onclick="S.showContext=!S.showContext;render()">${primary}</span>
-        <button class="ctx-btn" onclick="S.showContext=!S.showContext;render()">${S.showContext?"▲ Hide context":"▼ Context & examples"}</button>
-        ${ctxHtml}
-        ${body}
-      </div>
-    </div>`;
-    if(mode==="fillin"&&!S.feedback){const el=document.getElementById("fi");if(el)setTimeout(()=>el.focus(),60);}
-    return;
+    if((S.cardMode==="fillin"||S.cardMode==="dictation")&&!S.feedback){const el=document.getElementById("fi");if(el)setTimeout(()=>el.focus(),60);}
+    autoPlay();
   }
-
-  /* LESSON SUMMARY */
-  if(S.screen==="lessonSummary"){
-    const acc=S.total?Math.round(S.correct/S.total*100):100;
-    app.innerHTML=`
-    <div class="hdr"><div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div><div class="hdr-right"><span class="xp">⭐ ${P.xp} XP</span></div></div>
-    <div class="scroll"><div class="summary">
-      <div class="summary-emoji">${S._stars===3?"🏆":S._stars===2?"🎉":"💪"}</div>
-      <h2>Les ${S.lesson.num} voltooid!</h2>
-      <div style="font-size:28px;color:#EF9F27;letter-spacing:4px;margin-bottom:8px">${starStr(S._stars)}</div>
-      <p>${acc}% correct · +${S.xpEarned} XP</p>
-      <div class="summary-grid">
-        <div class="summary-stat"><div class="n">${S.correct}/${S.total}</div><div class="l">Answers</div></div>
-        <div class="summary-stat"><div class="n">+${S.xpEarned}</div><div class="l">XP earned</div></div>
-        <div class="summary-stat"><div class="n">${P.streakDays}</div><div class="l">Day streak</div></div>
-      </div>
-      ${S._stars<3?`<p style="font-size:13px">💡 Score 90%+ for 3 stars. Replay anytime!</p>`:""}
-      <div class="summary-btns">
-        <button class="btn" style="flex:1" onclick="startLesson(${S.lesson.num})">Replay</button>
-        ${S.lesson.num<10?`<button class="btn-primary" style="flex:1" onclick="startLesson(${S.lesson.num+1})">Next lesson →</button>`:`<button class="btn-primary" style="flex:1" onclick="S.screen='lessons';render()">All lessons</button>`}
-      </div>
-      <div style="margin-top:10px"><button class="btn-ghost" onclick="S.screen='lessons';render()">Back to overview</button></div>
-    </div></div>`;
-    return;
-  }
-
-  /* PRACTICE SUMMARY */
-  if(S.screen==="practiceSummary"){
-    const acc=S.total?Math.round(S.correct/S.total*100):null;
-    app.innerHTML=`
-    <div class="hdr"><div class="logo"><span class="logo-icon">🃏</span>Dutch at Work</div><div class="hdr-right"><span class="xp">⭐ ${P.xp} XP</span></div></div>
-    <div class="scroll"><div class="summary">
-      <div class="summary-emoji">🎉</div>
-      <h2>Practice complete!</h2>
-      <p>${acc!==null?acc+"% correct · ":""}+${S.xpEarned} XP</p>
-      <div class="summary-grid">
-        <div class="summary-stat"><div class="n">${S.queue.length}</div><div class="l">Cards done</div></div>
-        <div class="summary-stat"><div class="n">${P.known.size}</div><div class="l">Known</div></div>
-        <div class="summary-stat"><div class="n">${P.learning.size}</div><div class="l">Learning</div></div>
-      </div>
-      <div class="summary-btns">
-        <button class="btn" style="flex:1" onclick="S.screen='practiceSetup';render()">Settings</button>
-        <button class="btn-primary" style="flex:1" onclick="startPractice()">Again</button>
-      </div>
-      <div style="margin-top:10px"><button class="btn-ghost" onclick="S.screen='home';render()">Home</button></div>
-    </div></div>`;
-    return;
-  }
+  if(S.screen==="mywords"&&S.editing!=null){const el=document.getElementById("f-nl");if(el&&!el.value)setTimeout(()=>el.focus(),60);}
 }
 
 function toggleDeck(k){
@@ -746,11 +1718,19 @@ function toggleDeck(k){
 }
 
 window.S=S;window.store=store;window.render=render;
-window.startLesson=startLesson;window.startPractice=startPractice;
-window.advance=advance;window.answerFlash=answerFlash;
-window.doCheckFill=doCheckFill;window.doCheckMC=doCheckMC;
-window.toggleDeck=toggleDeck;
 
+/* ─────────────── START ─────────────── */
+initMine();
+migrateSrs();
+if(TTS.ok){
+  loadVoices();
+  const onVoices=()=>{loadVoices();if(S.screen==="settings")render();};
+  try{speechSynthesis.addEventListener("voiceschanged",onVoices);}catch(e){try{speechSynthesis.onvoiceschanged=onVoices;}catch(_){}}
+  setTimeout(()=>{
+    loadVoices();
+    if(TTS.loaded&&!TTS.voices.length&&store.get("daw_novoice")!=="1"){store.set("daw_novoice","1");toast("No Dutch voice found on this device — see ⚙️ Settings");}
+  },3000);
+}
 render();
 </script>
 </body>
